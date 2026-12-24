@@ -35,7 +35,7 @@
 - [ ] **Step 1: Git 初期化**
 
 ```bash
-cd /Users/akito-shoji/dev/web/slate-errors
+cd slate-errors
 git init
 git branch -M main
 ```
