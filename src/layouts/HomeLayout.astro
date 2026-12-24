@@ -6,12 +6,13 @@ import SiteFooter from '@/components/layout/SiteFooter.astro';
 interface Props {
   title?: string;
   description?: string;
+  path?: string;
 }
-const { title = "Slate Errors", description } = Astro.props;
+const { title = "Slate Errors", description, path = "/" } = Astro.props;
 ---
-<BaseLayout title={title} description={description} path="/">
-  <SiteHeader currentPath="/" />
-  <main class="max-w-5xl mx-auto px-4">
+<BaseLayout title={title} description={description} path={path}>
+  <SiteHeader currentPath={path} />
+  <main id="main" class="max-w-5xl mx-auto px-4">
     <slot />
   </main>
   <SiteFooter />

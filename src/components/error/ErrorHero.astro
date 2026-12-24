@@ -1,31 +1,21 @@
 ---
 import BlackboardFrame from '@/components/layout/BlackboardFrame.astro';
-import type { ErrorEntry } from '@/lib/errors';
+import Phrases from '@/components/ui/Phrases.astro';
+import { categories, type ErrorEntry } from '@/lib/errors';
 
 interface Props {
   entry: ErrorEntry;
 }
 const { entry } = Astro.props;
-const categoryLabels: Record<string, string> = {
-  client: 'Client Error',
-  server: 'Server Error',
-  informational: 'Informational (1xx)',
-  success: 'Success (2xx)',
-  redirection: 'Redirection (3xx)',
-};
-const categoryLabel = categoryLabels[entry.data.category] ?? entry.data.category;
+const category = categories[entry.data.category];
 ---
 <BlackboardFrame size="hero" class="my-8">
   <div class="text-center">
-    <p class="text-sm text-[var(--color-chalk-dust)] uppercase tracking-widest">
-      {categoryLabel}
-    </p>
-    <div class="chalk-numeral my-4">{entry.data.code}</div>
-    <h1 class="font-[Finger_Paint] text-[var(--color-chalk-amber)] text-2xl chalk-text-amber">
-      {entry.data.name}
+    <p class="text-sm text-[var(--color-chalk-dust)]">{category.range}　{category.nameJa}</p>
+    <h1 class="text-[clamp(1.4rem,7.4vw,1.75rem)] chalk-text-amber mt-2">
+      <span class="chalk-numeral block">{entry.data.code}</span>{' '}
+      <span class="block">{entry.data.name}</span>
     </h1>
-    <p class="text-lg text-[var(--color-chalk-white)] mt-2">
-      — {entry.data.nameJa}
-    </p>
+    <p class="text-lg text-[var(--color-chalk-white)] mt-2"><Phrases text={entry.data.nameJa} /></p>
   </div>
 </BlackboardFrame>

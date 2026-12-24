@@ -18,7 +18,7 @@
 - RFC で定められた 1xx〜5xx のステータスコード 62 件を収録
 - 日本語ファースト、Fuse.js による高速サジェスト検索 (シノニム対応)
 - 完全静的 (Astro + MDX)、無料ホスティング (GitHub Pages)
-- 黒板テーマ ＋ チョーク UI (Tailwind v4 / Inter / M PLUS Rounded 1c / JetBrains Mono)
+- 黒板テーマ ＋ チョーク UI (Tailwind v4 / Finger Paint / Kiwi Maru / JetBrains Mono)
 
 ## ローカル開発
 
@@ -47,7 +47,7 @@ Node.js は `>=22.12.0` が必要です。パッケージマネージャは pnpm
 1. `src/content/errors/_TEMPLATE.mdx` をコピーして `<code>.mdx` を作成
 2. フロントマター必須項目 (`code` / `name` / `nameJa` / `category` / `summary` / `synonyms` 等) を埋める
 3. 本文セクション (TL;DR / 学校での例え / 何が起きたか / 直し方 / 確認するもの 等) を執筆
-4. `popular: true` を付けるとトップページの「よくあるエラー」に出る
+4. `popular: true` を付けるとトップページの「よく訪ねられるエラー」に出る
 5. `related: [400, 500]` で関連エラーを相互リンク
 6. `pnpm check:content` で重複コード・孤立 related が無いか確認
 7. `pnpm build` で全ページが正しく生成されることを確認
@@ -91,7 +91,7 @@ Node.js は `>=22.12.0` が必要です。パッケージマネージャは pnpm
 | テスト | [Vitest 4](https://vitest.dev/) |
 | 型・整合性 | TypeScript 5 / `astro check` / 自作 `check:content` |
 | ホスティング | GitHub Pages (`actions/deploy-pages@v4`) |
-| フォント | Inter / M PLUS Rounded 1c / JetBrains Mono (Google Fonts) |
+| フォント | Finger Paint / Kiwi Maru / JetBrains Mono / Pirata One (Google Fonts) |
 
 ## ライセンス
 

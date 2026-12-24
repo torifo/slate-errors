@@ -106,7 +106,7 @@ slate-errors/
 ├── .github/workflows/deploy.yml   # GitHub Pages 用
 ├── public/
 │   ├── favicon.svg                # チョークで描いた "?" 風
-│   └── og-image.png               # 黒板の写真風 (1200x630)
+│   └── og.jpg                     # 黒板の写真風 (1200x630)
 ├── src/
 │   ├── content/
 │   │   ├── config.ts              # Zod スキーマ定義 (errors collection)
@@ -125,6 +125,7 @@ slate-errors/
 │   │   ├── search/
 │   │   │   ├── SearchBar.astro        # トップヒーロー用 (大)
 │   │   │   ├── SearchBox.astro        # 全ページ共通 (小)
+│   │   │   ├── SearchField.astro      # 欄・結果・空振りの案内 (上の 2 つの中身)
 │   │   │   └── search.client.ts       # Fuse.js 初期化
 │   │   ├── error/
 │   │   │   ├── ErrorCard.astro

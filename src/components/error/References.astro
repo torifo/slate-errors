@@ -1,4 +1,6 @@
 ---
+import Icon from '@/components/ui/Icon.astro';
+
 interface ReferenceLink {
   label: string;
   url: string;
@@ -6,18 +8,15 @@ interface ReferenceLink {
 }
 interface Props { references: ReferenceLink[]; }
 const { references } = Astro.props;
-const sourceIcon = { rfc: '📄', mdn: '🔗', other: '📌' };
 ---
 {references.length > 0 && (
   <section class="my-12">
-    <h2 class="text-lg font-[Finger_Paint] chalk-text-amber mb-3">
-      もっと知りたい
-    </h2>
-    <ul class="space-y-2">
+    <h2 class="text-xl chalk-text-amber mb-2">もっと知りたい</h2>
+    <ul>
       {references.map(r => (
-        <li>
-          <span class="mr-2">{sourceIcon[r.source]}</span>
-          <a href={r.url} target="_blank" rel="noopener">{r.label}</a>
+        <li class="flex items-center gap-2">
+          <Icon name={r.source} class="size-5 text-[var(--color-chalk-dust)]" />
+          <a href={r.url} target="_blank" rel="noopener" class="tap">{r.label}</a>
         </li>
       ))}
     </ul>

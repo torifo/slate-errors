@@ -1,4 +1,6 @@
 ---
+import Phrases from '@/components/ui/Phrases.astro';
+
 interface CommonCause {
   title: string;
   hint?: string;
@@ -6,19 +8,15 @@ interface CommonCause {
 interface Props { causes: CommonCause[]; }
 const { causes } = Astro.props;
 ---
-<section class="my-8 chalkboard p-6">
-  <h2 class="text-lg font-[Finger_Paint] chalk-text-amber mb-3">
-    まずは確認: よくある原因 TOP{causes.length}
-  </h2>
-  <ol class="space-y-2">
-    {causes.map((c) => (
+<section class="my-8 chalkboard p-5 sm:p-6">
+  <h2 class="text-lg chalk-text-amber mb-3 break-keep">まずは確認：<wbr />よくある原因 TOP{causes.length}</h2>
+  <ol class="space-y-3">
+    {causes.map((c, i) => (
       <li class="flex gap-3">
-        <span class="chalk-text-amber font-[Finger_Paint] text-lg leading-none">
-          ✓
-        </span>
+        <svg class="chalk-check" style={`--i:${i}`} viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>
         <div>
-          <div class="text-[var(--color-chalk-white)]">{c.title}</div>
-          {c.hint && <div class="text-sm text-[var(--color-chalk-dust)]">{c.hint}</div>}
+          <div class="text-[var(--color-chalk-white)]"><Phrases text={c.title} /></div>
+          {c.hint && <div class="text-sm text-[var(--color-chalk-dust)]"><Phrases text={c.hint} /></div>}
         </div>
       </li>
     ))}

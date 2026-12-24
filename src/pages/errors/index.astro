@@ -1,38 +1,37 @@
 ---
 import HomeLayout from '@/layouts/HomeLayout.astro';
 import ErrorGroup from '@/components/error/ErrorGroup.astro';
-import { getAllErrors, groupByAllCategories } from '@/lib/errors';
+import { categories, getAllErrors, groupByAllCategories } from '@/lib/errors';
 
 const all = await getAllErrors();
 const { informational, success, redirection, client, server } = groupByAllCategories(all);
 const omakeCount = informational.length + success.length + redirection.length;
 ---
-<HomeLayout title="全件一覧" description="HTTPステータスコード全件の図書館型一覧。教室と職員室、そして学校外の施設たち。">
+<HomeLayout
+  title="全件一覧"
+  description="HTTPの番号を全部並べた一覧。4xx・5xxのエラーと、1xx〜3xxの合図の意味・原因・直し方を、日本語で読めます。"
+  path="/errors/"
+>
   <header class="my-8 text-center">
-    <h1 class="text-3xl font-[Finger_Paint] chalk-text-amber chalk-underline">
-      全件一覧
-    </h1>
-    <p class="text-[var(--color-chalk-dust)] mt-2">
-      まずはエラー、それから学校外の施設たち
-    </p>
+    <h1 class="text-3xl chalk-text-amber chalk-underline">全件一覧</h1>
+    <p class="text-[var(--color-chalk-dust)] mt-3 break-keep">まずはエラー、<wbr />それから教室の外の施設たち</p>
+    <nav class="mt-5 flex flex-wrap justify-center gap-2" aria-label="番号の分類へ">
+      {Object.entries(categories).map(([id, { range }]) => (
+        <a href={`#${id}`} class="btn-chalk btn-chalk--ghost btn-chalk--small">{range}</a>
+      ))}
+    </nav>
   </header>
 
   <section class="my-12">
-    <h2 class="text-2xl font-[Finger_Paint] chalk-text-amber mb-2">
-      エラー — 教室と職員室で起きること
-    </h2>
+    <h2 class="text-2xl chalk-text-amber">エラー<span class="block mt-1 text-lg text-[var(--color-chalk-white)]">教室と職員室で起きること</span></h2>
     <ErrorGroup category="client" entries={client} />
     <ErrorGroup category="server" entries={server} />
   </section>
 
   {omakeCount > 0 && (
     <section class="my-16">
-      <h2 class="text-2xl font-[Finger_Paint] chalk-text-amber mb-2">
-        おまけ — 学校外の施設たち
-      </h2>
-      <p class="text-[var(--color-chalk-dust)] mb-4">
-        校庭、プール、渡り廊下。エラーじゃないけれど、HTTPの大切な合図たち。
-      </p>
+      <h2 class="text-2xl chalk-text-amber">おまけ<span class="block mt-1 text-lg text-[var(--color-chalk-white)]">教室の外の施設たち</span></h2>
+      <p class="text-[var(--color-chalk-dust)] mt-2">校庭、プール、渡り廊下。エラーじゃないけれど、HTTPの大切な合図たち。</p>
       <ErrorGroup category="informational" entries={informational} />
       <ErrorGroup category="success" entries={success} />
       <ErrorGroup category="redirection" entries={redirection} />

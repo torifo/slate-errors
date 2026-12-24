@@ -6,21 +6,17 @@ interface Props { code: number; }
 const { code } = Astro.props;
 const { prev, next } = await getPrevNext(code);
 ---
-<nav class="my-12 flex justify-between gap-4 text-sm">
-  {prev ? (
-    <a href={url(`errors/${prev.data.code}/`)} class="flex-1 p-4 chalkboard !no-underline">
-      <div class="text-[var(--color-chalk-dust)] text-xs">← 前のエラー</div>
-      <div class="chalk-text-amber font-[Finger_Paint] text-lg mt-1">
-        {prev.data.code} {prev.data.name}
-      </div>
+<nav class="my-12 grid min-[22rem]:grid-cols-2 gap-3 sm:gap-4" aria-label="前後の番号">
+  {prev && (
+    <a href={url(`errors/${prev.data.code}/`)} class="card-chalk chalkboard p-3 sm:p-4">
+      <div class="text-[var(--color-chalk-dust)] text-sm">← 前の番号</div>
+      <div class="chalk-text-amber font-display mt-1 sm:text-lg">{prev.data.code} {prev.data.name}</div>
     </a>
-  ) : <div class="flex-1" />}
-  {next ? (
-    <a href={url(`errors/${next.data.code}/`)} class="flex-1 p-4 chalkboard !no-underline text-right">
-      <div class="text-[var(--color-chalk-dust)] text-xs">次のエラー →</div>
-      <div class="chalk-text-amber font-[Finger_Paint] text-lg mt-1">
-        {next.data.code} {next.data.name}
-      </div>
+  )}
+  {next && (
+    <a href={url(`errors/${next.data.code}/`)} class="card-chalk chalkboard p-3 sm:p-4 text-right min-[22rem]:col-start-2">
+      <div class="text-[var(--color-chalk-dust)] text-sm">次の番号 →</div>
+      <div class="chalk-text-amber font-display mt-1 sm:text-lg">{next.data.code} {next.data.name}</div>
     </a>
-  ) : <div class="flex-1" />}
+  )}
 </nav>

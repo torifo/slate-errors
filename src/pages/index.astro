@@ -1,8 +1,10 @@
 ---
+import Phrases from '@/components/ui/Phrases.astro';
 import HomeLayout from '@/layouts/HomeLayout.astro';
 import BlackboardFrame from '@/components/layout/BlackboardFrame.astro';
 import SearchBar from '@/components/search/SearchBar.astro';
 import ErrorCard from '@/components/error/ErrorCard.astro';
+import Icon from '@/components/ui/Icon.astro';
 import { getPopularErrors } from '@/lib/errors';
 import { url } from '@/lib/url';
 
@@ -10,49 +12,32 @@ const popular = await getPopularErrors();
 ---
 <HomeLayout>
   <BlackboardFrame size="hero" class="mt-8">
-    <div class="text-center mb-8">
-      <h1 class="font-[Finger_Paint] text-4xl md:text-5xl chalk-text-amber chalk-numeral !text-4xl md:!text-5xl">
-        Slate Errors
-      </h1>
-      <p class="text-lg text-[var(--color-chalk-white)] mt-2">
-        放課後の黒板で、HTTPエラーを学び直す
-      </p>
-      <p class="text-sm text-[var(--color-chalk-dust)] mt-1">
-        エラーは間違いではない、発見である。
-      </p>
+    <div class="text-center">
+      <h1 class="chalk-numeral chalk-title">Slate Errors</h1>
+      <p class="text-lg text-[var(--color-chalk-white)] mt-2 break-keep">放課後の黒板で、<wbr />HTTPエラーを学び直す</p>
+      <p class="text-sm text-[var(--color-chalk-dust)] mt-1 break-keep">エラーは間違いではない、<wbr />発見である。</p>
     </div>
 
     <SearchBar />
   </BlackboardFrame>
 
   {popular.length > 0 && (
-    <section class="my-16">
-      <h2 class="text-2xl font-[Finger_Paint] chalk-text-amber mb-6 text-center chalk-underline">
-        よく訪ねられるエラー
-      </h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <section class="my-12 sm:my-16">
+      <h2 class="text-2xl chalk-text-amber mb-6 text-center chalk-underline">よく訪ねられるエラー</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
         {popular.map(e => <ErrorCard entry={e} />)}
       </div>
     </section>
   )}
 
-  <div class="text-center mt-12">
-    <a href={url('errors/')} class="btn-chalk">
-      全件を見る →
-    </a>
+  <div class="text-center">
+    <a href={url('errors/')} class="btn-chalk">全件を見る →</a>
   </div>
 
-  <a
-    href="https://torifo.github.io/anchor-ports/"
-    target="_blank"
-    rel="noopener"
-    class="anchor-twin-link mt-16 mb-4 max-w-2xl mx-auto"
-  >
-    <p class="anchor-twin-link__label">Twin Chart</p>
+  <a href="https://torifo.github.io/anchor-ports/" class="anchor-twin-link mt-16 mb-4 max-w-2xl mx-auto">
+    <p class="anchor-twin-link__label">双子の海図</p>
     <p class="anchor-twin-link__title">Anchor Ports</p>
-    <p class="anchor-twin-link__copy">
-      ネットワークの港を読み解く双子サイトへ。黒板の前に立つ者は、港の地図にも目を通す。
-    </p>
-    <span class="anchor-twin-link__arrow" aria-hidden="true">⚓︎</span>
+    <p class="anchor-twin-link__copy"><Phrases text="ネットワークの港を読み解く双子サイトへ。黒板の前に立つ者は、港の地図にも目を通す。" /></p>
+    <span class="anchor-twin-link__arrow"><Icon name="anchor" class="size-7" /></span>
   </a>
 </HomeLayout>

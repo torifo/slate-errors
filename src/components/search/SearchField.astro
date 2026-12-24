@@ -1,0 +1,26 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { url } from '@/lib/url';
+---
+{/* スクリプトが動かないときは、Enter で全件一覧へ進む */}
+<form action={url('errors/')} role="search" data-search>
+  <div class="relative">
+    <Icon name="search" class="size-6 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none text-[var(--color-chalk-dust)]" />
+    <input
+      type="search"
+      class="input-chalk"
+      placeholder="番号か言葉で探す"
+      aria-label="番号か言葉でエラーを探す"
+      data-search-input
+      autocomplete="off"
+      enterkeyhint="go"
+    />
+  </div>
+  <p class="mt-2 text-sm text-[var(--color-chalk-dust)] break-keep">例：404、<wbr />ページなし、<wbr />timeout</p>
+  <p class="mt-3 empty:hidden" role="status" data-search-status></p>
+  <a href={url('errors/')} class="btn-chalk btn-chalk--ghost mt-3" data-search-fallback hidden>全件一覧から探す</a>
+  <ul class="mt-2 sm:max-h-96 sm:overflow-y-auto" data-search-results></ul>
+</form>
+<script>
+  import('@/components/search/search.client.ts');
+</script>

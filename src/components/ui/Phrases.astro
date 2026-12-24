@@ -1,0 +1,8 @@
+---
+// 日本語の短い文を、語の途中で折り返さずに出す
+import { phrases } from '@/lib/phrases.mjs';
+
+interface Props { text: string; }
+const { text } = Astro.props;
+---
+<span class="break-keep wrap-anywhere">{phrases(text).map((p) => <>{p}<wbr /></>)}</span>

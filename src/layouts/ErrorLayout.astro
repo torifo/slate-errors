@@ -13,7 +13,7 @@ const description = entry.data.summary;
 ---
 <BaseLayout title={title} description={description} path={`/errors/${entry.data.code}/`}>
   <SiteHeader currentPath={`/errors/${entry.data.code}/`} />
-  <main class="max-w-3xl mx-auto px-4">
+  <main id="main" class="max-w-3xl mx-auto px-4">
     <slot />
   </main>
   <SiteFooter />

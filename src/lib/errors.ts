@@ -1,6 +1,16 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type ErrorEntry = CollectionEntry<'errors'>;
+export type Category = ErrorEntry['data']['category'];
+
+/** 分類の見出し。並びは一覧の頁の並びと同じ */
+export const categories: Record<Category, { range: string; name: string; nameJa: string }> = {
+  client: { range: '4xx', name: 'Client Errors', nameJa: 'クライアント側のつまずき' },
+  server: { range: '5xx', name: 'Server Errors', nameJa: 'サーバー側のつまずき' },
+  informational: { range: '1xx', name: 'Informational', nameJa: '校庭：朝礼の合図' },
+  success: { range: '2xx', name: 'Success', nameJa: 'プール：達成の証' },
+  redirection: { range: '3xx', name: 'Redirection', nameJa: '渡り廊下：別の場所へ' },
+};
 
 const isPublishable = (e: ErrorEntry) =>
   !e.data.draft && !e.id.startsWith('_');
