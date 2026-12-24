@@ -13,9 +13,9 @@
 
 > エラーは間違いではない、発見である。
 
-「Slate Errors」は、HTTP ステータスコード (4xx / 5xx) を **黒板＋チョークの世界観** で日本語学習できるリファレンスサイトです。エラーの意味、原因、対処法を「先生・生徒・職員室」のメタファーでやさしく解き直します。
+「Slate Errors」は、HTTP ステータスコード (1xx〜5xx) を **黒板＋チョークの世界観** で日本語学習できるリファレンスサイトです。エラーの意味、原因、対処法を「先生・生徒・職員室」のメタファーでやさしく解き直します。
 
-- 全 40 件の RFC 標準 4xx / 5xx エラーを網羅
+- RFC で定められた 1xx〜5xx のステータスコード 62 件を収録
 - 日本語ファースト、Fuse.js による高速サジェスト検索 (シノニム対応)
 - 完全静的 (Astro + MDX)、無料ホスティング (GitHub Pages)
 - 黒板テーマ ＋ チョーク UI (Tailwind v4 / Inter / M PLUS Rounded 1c / JetBrains Mono)
@@ -44,7 +44,7 @@ Node.js は `>=22.12.0` が必要です。パッケージマネージャは pnpm
 
 ### 新しいエラーページを追加する
 
-1. `src/content/errors/_template.mdx` をコピーして `<code>.mdx` を作成
+1. `src/content/errors/_TEMPLATE.mdx` をコピーして `<code>.mdx` を作成
 2. フロントマター必須項目 (`code` / `name` / `nameJa` / `category` / `summary` / `synonyms` 等) を埋める
 3. 本文セクション (TL;DR / 学校での例え / 何が起きたか / 直し方 / 確認するもの 等) を執筆
 4. `popular: true` を付けるとトップページの「よくあるエラー」に出る
