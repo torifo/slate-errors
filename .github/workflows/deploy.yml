@@ -31,11 +31,15 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # 公開先は riumu.net に移った。GitHub Pages には、同じ頁への転送だけを置く
       - name: Build site
         run: pnpm build
         env:
-          SITE_URL: https://${{ github.repository_owner }}.github.io
-          BASE_PATH: /${{ github.event.repository.name }}
+          SITE_URL: https://riumu.net
+          BASE_PATH: /slate-errors
+
+      - name: Replace pages with redirects
+        run: python3 portal/redirects.py dist
 
       - uses: actions/upload-pages-artifact@v3
         with:

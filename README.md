@@ -9,7 +9,7 @@
 
 放課後の黒板で、HTTPエラーを学び直す。
 
-**開く**: https://torifo.github.io/slate-errors/
+**開く**: https://riumu.net/slate-errors/
 
 > エラーは間違いではない、発見である。
 
@@ -17,7 +17,7 @@
 
 - RFC で定められた 1xx〜5xx のステータスコード 62 件を収録
 - 日本語ファースト、Fuse.js による高速サジェスト検索 (シノニム対応)
-- 完全静的 (Astro + MDX)、無料ホスティング (GitHub Pages)
+- 完全静的 (Astro + MDX)。サーバーの処理は無く、頁を置くだけで動く
 - 黒板テーマ ＋ チョーク UI (Tailwind v4 / Finger Paint / Kiwi Maru / JetBrains Mono)
 
 ## ローカル開発
@@ -54,23 +54,18 @@ Node.js は `>=22.12.0` が必要です。パッケージマネージャは pnpm
 
 詳しい執筆ガイド: [`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md)
 
-## デプロイ (GitHub Pages)
+## デプロイ (riumu.net)
 
-`main` への push で `.github/workflows/deploy.yml` が走り、GitHub Pages へ自動公開されます。
+`portal/` が、[riumu.net](https://riumu.net/) に置く頁をまとめて組み立てます。入口・運営者・お問い合わせ・プライバシーポリシーと、`/slate-errors/` の下に Slate Errors の全頁が入ります。
 
-初回セットアップ:
+```bash
+python3 portal/build.py                      # portal/site/ に組み立て、リンク切れも確かめる
+DEPLOY_HOST=<ssh の名前> portal/deploy.sh     # 組み立てて送る
+```
 
-1. GitHub に `torifo/slate-errors` リポジトリを作成
-2. Settings → Pages → Source = **GitHub Actions** に設定
-3. ローカルから:
-   ```bash
-   git remote add origin git@github.com:torifo/slate-errors.git
-   git push -u origin main
-   ```
-4. Actions タブで `deploy` ワークフローの完了を待つ
-5. https://torifo.github.io/slate-errors/ が公開される
+サーバーでは `portal/deploy/compose.yml` の nginx が、送った頁を配ります。`compose.yml` は `/home/ubuntu/Web/riumu-root/` に、`default.conf` はその中の `conf/` に置き、`.env` に `LETSENCRYPT_EMAIL` を書きます。
 
-`base` パス (`/slate-errors/`) は `astro.config.mjs` で設定済みです。別リポジトリ名にする場合は同ファイルと `package.json` の `preview` スクリプトを更新してください。
+以前の公開先 https://torifo.github.io/slate-errors/ は、`main` への push のたびに `.github/workflows/deploy.yml` が、riumu.net の同じ頁への転送に置き換えます。
 
 ## 詳細ドキュメント
 
@@ -90,7 +85,7 @@ Node.js は `>=22.12.0` が必要です。パッケージマネージャは pnpm
 | サイトマップ | `@astrojs/sitemap` |
 | テスト | [Vitest 4](https://vitest.dev/) |
 | 型・整合性 | TypeScript 5 / `astro check` / 自作 `check:content` |
-| ホスティング | GitHub Pages (`actions/deploy-pages@v4`) |
+| 配信 | nginx（riumu.net）。以前の GitHub Pages は転送だけ |
 | フォント | Finger Paint / Kiwi Maru / JetBrains Mono / Pirata One (Google Fonts) |
 
 ## ライセンス
