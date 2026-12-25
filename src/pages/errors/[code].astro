@@ -6,6 +6,7 @@ import CommonCauses from '@/components/error/CommonCauses.astro';
 import PrevNext from '@/components/error/PrevNext.astro';
 import RelatedErrors from '@/components/error/RelatedErrors.astro';
 import References from '@/components/error/References.astro';
+import AdSlot from '@/components/ui/AdSlot.astro';
 
 export async function getStaticPaths() {
   const errors = await getCollection('errors',
@@ -29,6 +30,8 @@ const { Content } = await render(entry);
   <article class="prose-chalk mx-auto">
     <Content />
   </article>
+
+  <AdSlot />
 
   {entry.data.related.length > 0 && (
     <RelatedErrors codes={entry.data.related} />

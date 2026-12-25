@@ -1,0 +1,15 @@
+---
+// 記事を読み終えた所に 1 枠だけ置く広告。広告の番号が無いビルドでは何も出ない。
+// 札の言葉は AdSense の決まりで「広告」か「スポンサーリンク」だけ。飾りや矢印は付けない。
+const client = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+const slot = import.meta.env.PUBLIC_ADSENSE_SLOT;
+---
+{client && slot && (
+  <aside class="ad-slot" aria-label="広告">
+    <p class="ad-slot__label">広告</p>
+    {/* 低い帯にして、画面を広告で埋めない。大きさは頁の中の style で決める（外の CSS で決める形は AdSense の対象外） */}
+    <style is:inline set:html={`.ad-size{width:320px;height:100px}@media(min-width:800px){.ad-size{width:728px;height:90px}}@media(max-width:351px){.ad-slot{display:none}}`}></style>
+    <ins class="adsbygoogle ad-size" style="display:inline-block" data-ad-client={client} data-ad-slot={slot}></ins>
+    <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </aside>
+)}

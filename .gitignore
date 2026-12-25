@@ -1,6 +1,7 @@
 # Astro
 .astro/
 dist/
+portal/site/
 
 # Node
 node_modules/

@@ -373,3 +373,20 @@
   color: var(--ap-mist);
   opacity: 0.85;
 }
+
+/* 記事の終わりの広告。黒板の札（破線）と取り違えないよう、実線の無地にして、上下を空ける */
+.ad-slot {
+  margin: 4.5rem 0;
+  padding: 0.5rem 0 1rem;
+  text-align: center;
+  background: var(--color-board-edge);
+  border-block: 1px solid rgba(255, 255, 255, 0.14);
+}
+.ad-slot__label {
+  margin-bottom: 0.5rem;
+  font: 400 0.8rem/1.6 system-ui, sans-serif;
+  color: var(--color-chalk-dust);
+}
+.ad-slot ins { vertical-align: top; }
+/* 広告が無かったときは、枠ごと消す */
+.ad-slot:has(ins[data-ad-status="unfilled"]) { display: none; }
