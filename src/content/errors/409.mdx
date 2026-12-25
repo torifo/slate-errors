@@ -11,8 +11,8 @@ commonCauses:
     hint: 別ユーザーがすでに更新済み。最新版を取り直してから再送
   - title: 一意制約に引っかかる作成リクエスト
     hint: 同じメールやスラッグを持つレコードが先に存在する
-  - title: バージョン (ETag / If-Match) の不一致
-    hint: 取得時の ETag と現在の ETag がずれている
+  - title: 版の番号が合わない更新
+    hint: 送った版が今の版より古い。If-Match で調べる作りなら 409 ではなく 412 が返る
 popular: false
 rfc: "9110"
 references:
@@ -22,7 +22,7 @@ references:
   - label: "MDN: 409 Conflict"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/409"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-25
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -36,7 +36,7 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 
 ## 黒板からのひとこと
 
-授業中、班で一枚のノートに記録を書き込むとします。誰かが消しかけている横で別の子が書き始めたら、結果はぐちゃぐちゃになる。だから順番を整える仕組みが要ります。Web では ETag や If-Match といったヘッダがその役割を担います。
+授業中、班で一枚のノートに記録を書き込むとします。誰かが消しかけている横で別の子が書き始めたら、結果はぐちゃぐちゃになる。だから順番を整える仕組みが要ります。Web では、データに版の番号を付けて、古い版からの書き込みを見つけます。ETag と If-Match というヘッダで見つける作りなら、返る番号は 409 ではなく 412 です。
 
 409 が返ってくるのは、サーバーがその仕組みをきちんと働かせている証拠でもあります。データを上書きで壊すより、いったん止めて「最新を見てから書き直してね」と返す。そのほうが、結果的に安全です。
 
@@ -44,7 +44,7 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 
 大丈夫、次はこうしてみよう：
 
-1. **最新の状態を取り直す**：GET でリソースを再取得し、新しい ETag やバージョンを得る
+1. **最新の状態を取り直す**：GET でリソースを再取得し、新しい版を得る
 2. **差分を確認してから再送**：他者の変更を上書きしていないか、変更点をマージする
 3. **一意制約のキーを変える**：作成時の衝突なら、メールやスラッグの重複を解消
 4. **競合検知の方針を確認（管理者向け）**：楽観ロックの ETag、悲観ロックの利用範囲、リトライポリシーを見直す

@@ -21,7 +21,7 @@ references:
   - label: "MDN: 451 Unavailable For Legal Reasons"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/451"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-25
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -37,7 +37,7 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 
 学校の図書室にも、年齢制限や地域の規制で置けない本があります。先生は隠しているのではなく、その理由を生徒に説明します。「これはこういう決まりで置けないんだよ」と告げることは、利用者にとっても次の選択肢を考えるための助けになります。
 
-451 もそれと同じで、サーバーは「拒否しています」だけで終わらせず、理由が法的なものであることを明示します。レスポンスに `Link` ヘッダで詳細情報のリンクを添える運用も推奨されています。
+451 もそれと同じで、サーバーは「拒否しています」だけで終わらせず、理由が法的なものであることを明示します。止めているのがだれかを `Link` ヘッダ（`rel="blocked-by"`）で示し、くわしい事情は本文に書くよう勧められています。
 
 ## 解決への歩み
 

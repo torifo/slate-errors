@@ -11,8 +11,8 @@ commonCauses:
     hint: サーバーが ETag による楽観ロックを必須にしている
   - title: 直接 PUT/PATCH で書き込んでいる
     hint: 先に GET して ETag を取り、それを指定する手順を踏んでいない
-  - title: ETag のキャッシュが古い
-    hint: 自前で ETag を保持する設計だが更新を反映していない
+  - title: 途中で If-Match が落ちている
+    hint: ライブラリや中継サーバーがヘッダを渡していない。古い ETag を送ったときは 412 になる
 rfc: "6585"
 references:
   - label: "RFC 6585 §3"
@@ -21,7 +21,7 @@ references:
   - label: "MDN: 428 Precondition Required"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/428"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-25
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';

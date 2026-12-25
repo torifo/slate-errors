@@ -22,7 +22,7 @@ references:
   - label: "MDN: 413 Content Too Large"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/413"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-25
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -32,7 +32,7 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 413 は「送ろうとしている荷物が、受け取り口の許容サイズを超えています」というサインです。
 教室で言えば、提出する宿題のノートが分厚すぎて、先生の鞄に入らない——そんな状況に近いかもしれません。サーバーは中身を読む前に、入口で「これは無理」と返します。
 
-上限はサーバー側、リバースプロキシ側、アプリ側それぞれに設定されていることが多く、どこで弾かれているかで対処も変わります。レスポンスに `Retry-After` のような追加ヘッダはなく、基本は「分割するか、軽くするか」の二択です。
+上限はサーバー側、リバースプロキシ側、アプリ側それぞれに設定されていることが多く、どこで弾かれているかで対処も変わります。基本は「分割するか、軽くするか」の二択です。一時的な制限のときは `Retry-After` ヘッダが付き、いつ送り直せばよいかを教えてくれます。
 
 ## 黒板からのひとこと
 

@@ -11,8 +11,8 @@ commonCauses:
     hint: ダウンロードレジューム時の bytes= 指定が実サイズを超えている
   - title: マルチパート Range の不正な組み合わせ
     hint: 範囲が重なっていたり、開始>終了になっている
-  - title: サーバーが Range をサポートしていない
-    hint: "Accept-Ranges: none を返すサーバーへの誤った要求"
+  - title: 細かい範囲を一度に求めすぎ
+    hint: 小さな範囲や重なった範囲が多いと、断られることがある
 rfc: "9110"
 references:
   - label: "RFC 9110 §15.5.17"
@@ -21,7 +21,7 @@ references:
   - label: "MDN: 416 Range Not Satisfiable"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/416"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-25
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -31,7 +31,7 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 416 は「『200〜300 ページを開いて』と頼まれたけれど、その教科書は 150 ページしかありません」というサインです。
 教室で言えば、まだ書かれていないページを指して「ここを音読して」と言われ、先生が「そんなページないよ」と返す——そんな状況に近いです。
 
-ダウンロードのレジューム機能や、動画/音声のシーク再生でよく使う `Range` リクエストで起きます。クライアント側がファイルサイズを誤って覚えていたり、サーバー側で実サイズが小さくなっていると、範囲がはみ出して 416 が返ります。
+ダウンロードのレジューム機能や、動画/音声のシーク再生でよく使う `Range` リクエストで起きます。クライアント側がファイルサイズを誤って覚えていたり、サーバー側で実サイズが小さくなっていると、範囲がはみ出して 416 が返ります。`Range` に対応していないサーバーは、416 ではなく 200 で全体を返します。
 
 ## 黒板からのひとこと
 

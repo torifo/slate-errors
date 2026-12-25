@@ -22,7 +22,7 @@ references:
   - label: "MDN: HTTP レスポンスステータスコードの一覧（305 だけの頁は無い）"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Reference/Status"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-25
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -45,7 +45,7 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 案内に従うときの一歩：
 
 1. **クライアントは 305 を無視するのが現実**：実装側は対応しなくてよい
-2. **代わりに 407 (Proxy Authentication Required) を検討**：プロキシ経由を強制したい場合
+2. **代わりの番号は無い**：407 はプロキシ自身が認証を求める番号で、305 の代わりにはならない
 3. **新しい設計では使わない**：既存実装を撤去する方向で
 4. **ネットワーク制御は別の手段で (管理者向け)**：DNS/ファイアウォール/明示的な接続設定で実現する
 

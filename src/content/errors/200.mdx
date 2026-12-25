@@ -10,7 +10,7 @@ commonCauses:
   - title: GET でページや API レスポンスが返る
     hint: もっとも頻繁に出会うステータス、Web の基本通貨
   - title: POST/PUT が成功し本文も返る
-    hint: 作成だが Location が無いケースは 200、ある場合は 201
+    hint: 新しく何かが作られたときは 201、更新や処理だけなら 200
   - title: 期待通りに処理が完結
     hint: ボディには結果データが入っていることが多い
 popular: false
@@ -22,7 +22,7 @@ references:
   - label: "MDN: 200 OK"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/200"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-25
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
