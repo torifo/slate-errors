@@ -18,8 +18,8 @@ const {
 const fullTitle = title === "Slate Errors" ? title : `${title} — Slate Errors`;
 const canonical = new URL(url(path), Astro.site).href;
 const adClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
-// 広告のスクリプトは、枠のある記事の頁だけで読み込む
-const adScript = adClient && import.meta.env.PUBLIC_ADSENSE_SLOT && /^\/errors\/\d+\/$/.test(path);
+// 広告のスクリプトは記事の頁だけで読み込む。AUTO は自動広告、SLOT は記事の終わりの 1 枠
+const adScript = adClient && (import.meta.env.PUBLIC_ADSENSE_AUTO || import.meta.env.PUBLIC_ADSENSE_SLOT) && /^\/errors\/\d+\/$/.test(path);
 const ogImage = new URL(url('og.jpg'), Astro.site).href;
 ---
 <!doctype html>

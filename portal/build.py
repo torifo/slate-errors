@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """riumu.net に置く頁をまとめて組み立てる。→ portal/site/
 
-入口・運営者・お問い合わせ・プライバシーポリシーと、/slate-errors/ の下に Slate Errors の全頁。
+入口・運営者・お問い合わせ・プライバシーポリシーと、/slate-errors/ の下に Slate Errors の全頁、/anchor-ports/ に Anchor Ports。
+Anchor Ports は隣のフォルダー（torifo/anchor-ports）から組み立てる。場所が違うときは ANCHOR_PORTS_DIR で渡す。
   python3 portal/build.py              広告なし（AdSense のメタタグと ads.txt だけ）
+  python3 portal/build.py --auto       エラー番号の記事と Anchor Ports に、自動広告のスクリプトを入れる
   python3 portal/build.py --slot 番号   記事の頁の終わりに広告を 1 枠
   python3 portal/build.py --no-ads     AdSense の印も無し
 """
@@ -11,7 +13,9 @@ import html, os, pathlib, re, shutil, subprocess, sys
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = HERE / "site"
+ANCHOR = pathlib.Path(os.environ.get("ANCHOR_PORTS_DIR", ROOT.parent / "anchor-ports"))
 ADS = "--no-ads" not in sys.argv
+AUTO = "--auto" in sys.argv
 SLOT = sys.argv[sys.argv.index("--slot") + 1] if "--slot" in sys.argv else ""
 CLIENT = "ca-pub-1249744814796609"
 ORIGIN = "https://riumu.net"
@@ -28,7 +32,7 @@ SYMPTOMS = [
     ("Wi-Fi につないでも開かない", [511], "カフェや空港の Wi-Fi で、利用の手続きが済んでいないときに返る番号です。先に手続きの頁を開きます。"),
 ]
 LEARN = [
-    ("Anchor Ports", "https://torifo.github.io/anchor-ports/", "22・53・80・443 など、よく使う 8 つのポート番号を航海図に見立てて読みます。番号のエラーより手前の、つながる・つながらないで迷ったらここから。"),
+    ("Anchor Ports", "/anchor-ports/", "22・53・80・443 など、よく使う 8 つのポート番号を航海図に見立てて読みます。番号のエラーより手前の、つながる・つながらないで迷ったらここから。"),
     ("HTMX解剖室", "https://http-anatomy.riumu.net/", "ボタンを押すと、どんな通信が飛び、何が返り、画面のどこが書き換わるか。押しながら中身を開いて確かめます。"),
     ("PRISMFLAGS", "https://torifo.github.io/prism-flags/", "同じ -f でも、git push では強制、sed では「ファイルから読む」の意味です。ひとつのフラグを、道具ごとに並べて見比べる事典です。"),
     ("Fudagit Web", "https://torifo.github.io/fudagit-web/", "説明の文が少しずつ浮かび上がる、百人一首ふうの Git コマンドかるたです。覚えたつもりのコマンドを試せます。"),
@@ -96,7 +100,9 @@ def build():
     if ADS:
         env["PUBLIC_ADSENSE_CLIENT"] = CLIENT
         env["PUBLIC_ADSENSE_SLOT"] = SLOT
-    subprocess.run(["node_modules/.bin/astro", "build", "--outDir", str(OUT / "slate-errors")], cwd=ROOT, env=env, check=True, stdout=subprocess.DEVNULL)
+        env["PUBLIC_ADSENSE_AUTO"] = "1" if AUTO else ""
+    for src, name in ((ROOT, "slate-errors"), (ANCHOR, "anchor-ports")):
+        subprocess.run(["node_modules/.bin/astro", "build", "--outDir", str(OUT / name)], cwd=src, env=env, check=True, stdout=subprocess.DEVNULL)
     shutil.copy(HERE / "portal.css", OUT / "portal.css")
 
     rows = "".join(f'<li><h3>{t}</h3><p>{d}</p><div class="codes">{links(c)}</div></li>' for t, c, d in SYMPTOMS)
@@ -136,7 +142,7 @@ def build():
 <p>宛先：progbot.clover@gmail.com</p>
 <p>まちがいのお知らせには、頁の住所か番号（404 など）を書いてもらえると、早く直せます。</p></article>""")
     ads_section = """<h2>広告</h2>
-<p>エラー番号の解説の頁には、Google AdSense の広告を出すことがあります。Google を含む第三者配信事業者は、Cookie を使って、当サイトやほかのサイトを過去に見た記録に基づく広告を表示します。</p>
+<p>エラー番号とポート番号の解説の頁には、Google AdSense の広告を出すことがあります。Google を含む第三者配信事業者は、Cookie を使って、当サイトやほかのサイトを過去に見た記録に基づく広告を表示します。</p>
 <p>Google が広告 Cookie を使うことで、Google とそのパートナーは、当サイトやほかのサイトへのアクセスの記録に基づいて広告を表示できます。</p>
 <p>一人ひとりに合わせた広告は、<a href="https://www.google.com/settings/ads">Google の広告設定</a>で止められます。ほかの事業者の Cookie は、<a href="https://www.aboutads.info/">aboutads.info</a> で止められます。</p>
 <p>Google が受け取る情報と使いみちは、<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Google のサービスを使うサイトから集めた情報の扱い</a>に書かれています。</p>
@@ -162,7 +168,7 @@ def build():
     if ADS:
         (OUT / "ads.txt").write_text(f"google.com, {CLIENT[3:]}, DIRECT, f08c47fec0942fa0\n")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {ORIGIN}/sitemap.xml\n")
-    urls = ["/", "/about/", "/contact/", "/privacy/"] + sorted("/" + str(p.parent.relative_to(OUT)) + "/" for p in (OUT / "slate-errors").rglob("index.html"))
+    urls = ["/", "/about/", "/contact/", "/privacy/", "/anchor-ports/"] + sorted("/" + str(p.parent.relative_to(OUT)) + "/" for p in (OUT / "slate-errors").rglob("index.html"))
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{ORIGIN}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 
 
@@ -180,12 +186,14 @@ def check():
                 bad.append((str(p.relative_to(OUT)), u))
         titles.setdefault(re.search(r"<title>(.*?)</title>", s)[1], []).append(p)
         article = bool(re.search(r"slate-errors/errors/\d+/", str(p.relative_to(OUT))))
-        assert ("adsbygoogle.js" in s) == ("ad-slot" in s) == bool(ADS and SLOT and article), p
+        port = p == OUT / "anchor-ports/index.html"
+        assert ("ad-slot" in s) == bool(ADS and SLOT and article), p
+        assert ("adsbygoogle.js" in s) == bool(ADS and (SLOT and article or AUTO and (article or port))), p
         assert ("google-adsense-account" in s) == ADS, p
-        assert "github.io/slate-errors" not in s.replace("github.com", ""), p
+        assert not re.search(r"github\.io/(slate-errors|anchor-ports)", s), p
     assert not bad, bad
     assert all(len(v) == 1 for v in titles.values()), [k for k, v in titles.items() if len(v) > 1]
-    print(len(pages), "頁。リンク切れ 0、題名の重複 0。", "記事の頁だけに 1 枠" if SLOT else "広告の枠とスクリプトは 0")
+    print(len(pages), "頁。リンク切れ 0、題名の重複 0。", "記事の頁だけに 1 枠。" if SLOT else "", "自動広告のスクリプトは記事と Anchor Ports だけ。" if AUTO else "", "" if SLOT or AUTO else "広告の枠とスクリプトは 0")
 
 
 build()

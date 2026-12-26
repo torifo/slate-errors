@@ -56,10 +56,11 @@ Node.js は `>=22.12.0` が必要です。パッケージマネージャは pnpm
 
 ## デプロイ (riumu.net)
 
-`portal/` が、[riumu.net](https://riumu.net/) に置く頁をまとめて組み立てます。入口・運営者・お問い合わせ・プライバシーポリシーと、`/slate-errors/` の下に Slate Errors の全頁が入ります。
+`portal/` が、[riumu.net](https://riumu.net/) に置く頁をまとめて組み立てます。入口・運営者・お問い合わせ・プライバシーポリシーと、`/slate-errors/` の下に Slate Errors の全頁、`/anchor-ports/` に [Anchor Ports](https://github.com/torifo/anchor-ports) が入ります。Anchor Ports は隣のフォルダーに置いて `npm install` しておきます。
 
 ```bash
 python3 portal/build.py                      # portal/site/ に組み立て、リンク切れも確かめる
+python3 portal/build.py --auto               # 解説の頁に AdSense の自動広告のスクリプトを入れる
 DEPLOY_HOST=<ssh の名前> portal/deploy.sh     # 組み立てて送る
 ```
 
