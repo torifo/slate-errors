@@ -11,7 +11,7 @@ const commonCause = z.object({
 
 const referenceLink = z.object({
   label: z.string(),
-  url: z.string().url(),
+  url: z.url(),
   source: z.enum(['rfc', 'mdn', 'other']).default('other'),
 });
 
