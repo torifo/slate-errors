@@ -85,12 +85,12 @@ DEPLOY_HOST=<ssh の名前> portal/deploy.sh     # 組み立てて送る
 
 | 領域 | 技術 |
 | --- | --- |
-| フレームワーク | [Astro 6](https://astro.build/) (静的生成 / Content Collections) |
-| コンテンツ | MDX 5 (`@astrojs/mdx`) |
+| フレームワーク | [Astro 7](https://astro.build/) (静的生成 / Content Collections) |
+| コンテンツ | MDX (`@astrojs/mdx`) |
 | スタイル | Tailwind CSS v4 (`@tailwindcss/vite`) + カスタム黒板テーマ |
 | 検索 | [Fuse.js](https://fusejs.io/) (クライアントサイド、ビルド時 `search-index.json` 生成) |
 | サイトマップ | `@astrojs/sitemap` |
-| テスト | [Vitest 4](https://vitest.dev/) |
+| テスト | [Vitest 5](https://vitest.dev/) |
 | 型・整合性 | TypeScript 5 / `astro check` / 自作 `check:content` |
 | 配信 | nginx（riumu.net）。以前の GitHub Pages は転送だけ |
 | フォント | Finger Paint / Kiwi Maru (Google Fonts)。入口の双子サイトの札だけ JetBrains Mono / Pirata One |

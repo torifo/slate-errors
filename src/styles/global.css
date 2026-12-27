@@ -59,6 +59,9 @@
     background: var(--color-board-edge);
     color: var(--color-chalk-white);
     font-family: var(--font-body);
+    /* Kiwi Maru が届く前の書体だけ、かなと約物の間が詰まり、あとから行が増えるのを防ぐ（2 つそろって効く） */
+    font-kerning: none;
+    text-spacing-trim: space-all;
     line-height: 1.75;
     text-rendering: optimizeLegibility;
   }
