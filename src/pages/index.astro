@@ -5,21 +5,29 @@ import BlackboardFrame from '@/components/layout/BlackboardFrame.astro';
 import SearchBar from '@/components/search/SearchBar.astro';
 import ErrorCard from '@/components/error/ErrorCard.astro';
 import Icon from '@/components/ui/Icon.astro';
-import { getPopularErrors } from '@/lib/errors';
+import { categories, getPopularErrors, type Category } from '@/lib/errors';
 import { url } from '@/lib/url';
 
 const popular = await getPopularErrors();
+
+const readings: [Category, string][] = [
+  ['client', '頼んだ側（ブラウザやアプリ）を見直す番号です。URL の打ち間違い、ログイン忘れ、権限の不足、短い間の送りすぎなどで返ります。'],
+  ['server', 'サーバーの側で困りごとが起きた番号です。頼み方が正しくても返るので、見ている人は時間をおいて開き直します。'],
+  ['informational', '返事の途中に届く合図です。「続きを送ってよい」のように、最後の返事の前に使われます。'],
+  ['success', '頼みごとがうまくいった番号です。新しく作った、受付が済んだ、返す中身は無い、などの違いを伝えます。'],
+  ['redirection', '次に行く場所を教える番号です。ページの引っ越しや、「前に見た内容をそのまま使ってよい」という知らせに使われます。'],
+];
 ---
 <HomeLayout
-  title="HTTPエラー番号の意味と直し方"
-  description="404 や 503 など、画面に出た HTTP のエラー番号の意味・原因・直し方を、日本語で調べられます。100 番台から 500 番台まで、1 つの番号に 1 ページの解説。放課後の黒板で、HTTPエラーを学び直せます。"
+  title="HTTPステータスコードの意味と直し方"
+  description="画面や記録に出た HTTP の番号から、意味・原因・直し方を日本語で調べられます。100 番台から 500 番台まで、1 つの番号に 1 ページの解説。放課後の黒板で、番号の読み方から学び直せます。"
 >
   <BlackboardFrame size="hero" class="mt-8">
     <div class="text-center">
       <h1 class="chalk-numeral chalk-title">Slate Errors</h1>
       <p class="text-lg text-[var(--color-chalk-white)] mt-2 break-keep">放課後の黒板で、<wbr />HTTPエラーを学び直す</p>
       <p class="text-sm text-[var(--color-chalk-dust)] mt-1 break-keep">エラーは間違いではない、<wbr />発見である。</p>
-      <p class="text-base text-[var(--color-chalk-white)] mt-4 max-w-2xl mx-auto"><Phrases text="404 や 503 など、画面に出た番号の意味・原因・直し方を、日本語で調べられます。" /></p>
+      <p class="text-base text-[var(--color-chalk-white)] mt-4 max-w-2xl mx-auto"><Phrases text="画面に出た番号から、意味・原因・直し方を日本語で調べられます。" /></p>
     </div>
 
     <SearchBar />
@@ -27,12 +35,31 @@ const popular = await getPopularErrors();
 
   {popular.length > 0 && (
     <section class="my-12 sm:my-16">
-      <h2 class="text-2xl chalk-text-amber mb-6 text-center chalk-underline">よく訪ねられるエラー</h2>
+      <h2 class="text-2xl chalk-text-amber mb-6 text-center chalk-underline">よく訪ねられる番号</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
         {popular.map(e => <ErrorCard entry={e} causes />)}
       </div>
     </section>
   )}
+
+  <section class="my-12 sm:my-16 max-w-3xl mx-auto">
+    <h2 class="text-2xl chalk-text-amber mb-6 text-center chalk-underline">番号の読み方</h2>
+    <p><Phrases text="ブラウザがページを頼むと、サーバーは 3 桁の番号を付けて返事をします。いちばん左の数字を見ると、だいたいの事情が分かります。" /></p>
+    <ul class="mt-4">
+      {readings.map(([id, text]) => (
+        <li>
+          <a href={url(`errors/#${id}`)} class="search-hit">
+            <span class="chalk-text-amber font-display text-lg">{categories[id].range}</span>
+            <span class="text-[var(--color-chalk-white)]"><Phrases text={text} /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <h3 class="text-xl mt-8 mb-2 break-keep">ページを見ていて<wbr />番号が出た人</h3>
+    <p><Phrases text="4 で始まるなら、URL とログインの状態を確かめます。5 で始まるなら、自分の端末を直す必要はほとんどありません。しばらく待ってから開き直して、続くようならサイトの運営者に番号と時刻を伝えます。" /></p>
+    <h3 class="text-xl mt-6 mb-2 break-keep">サイトを作っていて<wbr />番号が出た人</h3>
+    <p><Phrases text="4 で始まるなら、送った URL・ヘッダー・本文を見直します。5 で始まるなら、サーバーの記録（ログ）を同じ時刻から読みます。番号ごとのページに、よくある原因、直し方の手順、実際の返事の例を並べています。" /></p>
+  </section>
 
   <div class="text-center">
     <a href={url('errors/')} class="btn-chalk">全件を見る →</a>
