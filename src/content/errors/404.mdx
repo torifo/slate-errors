@@ -3,8 +3,9 @@ code: 404
 name: "Not Found"
 nameJa: "ページが見つかりません"
 category: client
-summary: 指定された URL に対応するページがサーバー上に存在しません。
-synonyms: ["ページなし", "リンク切れ", "page not found", "URL 間違い", "見つからない"]
+summary: 指定された URL のページを、サーバーが見つけられませんでした。
+visitor: URL の打ち間違いを確かめて、サイトのトップか検索から探し直します。
+synonyms: ["ページなし", "リンク切れ", "page not found", "URL 間違い", "見つからない", "ページが開けない", "存在しない"]
 related: [410, 405, 301]
 commonCauses:
   - title: URL の打ち間違い (typo)
@@ -22,7 +23,7 @@ references:
   - label: "MDN: 404 Not Found"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/404"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -32,7 +33,7 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 404 は「指定された URL に対応するページがサーバー上に見つからなかった」というサインです。
 教室で「教科書の 38 ページを開いて」と言われたのに、その 38 ページが破られていた——そんな感覚に近いかもしれません。
 
-サーバーは、URL という地図を頼りにファイルを探します。地図の場所に何もなければ、「ありませんでした」と正直に答えます。それが 404 です。
+サーバーは、URL という地図を頼りにファイルを探します。地図の場所に何もなければ、「ありませんでした」と答えます。それが 404 です。ページがあることを知らせたくないときに、わざと 404 を返すサーバーもあります。
 
 ## 黒板からのひとこと
 
@@ -50,4 +51,4 @@ Web でも同じで、URL（先生の指示）と サーバー上のリソース
 3. **サイト内検索やトップから探す**：ページが移動した可能性。新しい場所が見つかることが多い
 4. **サーバーログを確認（管理者向け）**：意図せず削除していないか、リダイレクト設定が抜けていないか
 
-<ResponseExample status={404} statusText="Not Found" />
+<ResponseExample status={404} />

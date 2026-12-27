@@ -4,6 +4,7 @@ name: "Payment Required"
 nameJa: "支払いが必要です"
 category: client
 summary: 将来的な支払い系拡張のために予約された、現状ほぼ未使用のステータス。
+visitor: 料金プランや支払いの状態を確かめます。サイトごとに意味が違うため、画面の案内に従います。
 synonyms: ["payment", "支払い", "402", "課金", "payment required"]
 related: [401, 403]
 commonCauses:
@@ -48,4 +49,4 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 3. **レスポンスボディの説明を読む**：多くは具体的な理由（失敗した請求 ID など）が書かれている
 4. **エラー応答の方針を整理（管理者向け）**：標準外の利用なら、利用者向けに 402 の意味と対処を明記する
 
-<ResponseExample status={402} statusText="Payment Required" />
+<ResponseExample status={402} />

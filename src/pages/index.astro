@@ -22,11 +22,13 @@ const readings: [Category, string][] = [
   title="HTTPステータスコードの意味と直し方"
   description="画面や記録に出た HTTP の番号から、意味・原因・直し方を日本語で調べられます。100 番台から 500 番台まで、1 つの番号に 1 ページの解説。放課後の黒板で、番号の読み方から学び直せます。"
 >
+  {/* 双子サイトの札で使う字 */}
+  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Pirata+One&display=swap" />
   <BlackboardFrame size="hero" class="mt-8">
     <div class="text-center">
       <h1 class="chalk-numeral chalk-title">Slate Errors</h1>
       <p class="text-lg text-[var(--color-chalk-white)] mt-2 break-keep">放課後の黒板で、<wbr />HTTPエラーを学び直す</p>
-      <p class="text-sm text-[var(--color-chalk-dust)] mt-1 break-keep">エラーは間違いではない、<wbr />発見である。</p>
+      <p class="text-[0.82rem] sm:text-sm text-[var(--color-chalk-dust)] mt-1 break-keep">エラーは間違いではない、<wbr />発見である。</p>
       <p class="text-base text-[var(--color-chalk-white)] mt-4 max-w-2xl mx-auto"><Phrases text="画面に出た番号から、意味・原因・直し方を日本語で調べられます。" /></p>
     </div>
 
@@ -37,7 +39,7 @@ const readings: [Category, string][] = [
     <section class="my-12 sm:my-16">
       <h2 class="text-2xl chalk-text-amber mb-6 text-center chalk-underline">よく訪ねられる番号</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-        {popular.map(e => <ErrorCard entry={e} causes />)}
+        {popular.map(e => <ErrorCard entry={e} kind="causes" />)}
       </div>
     </section>
   )}

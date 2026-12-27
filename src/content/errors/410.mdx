@@ -3,7 +3,8 @@ code: 410
 name: "Gone"
 nameJa: "永久に削除されました"
 category: client
-summary: リソースは存在しましたが、永久に削除されており、戻る予定もありません。
+summary: リソースは存在しましたが、すでに無くなっていて、戻る見込みもありません。
+visitor: そのページは、もうありません。サイトのトップや検索で、代わりのページを探します。
 synonyms: ["gone", "削除済み", "なくなった", "410", "永久削除"]
 related: [404, 301]
 commonCauses:
@@ -22,7 +23,7 @@ references:
   - label: "MDN: 410 Gone"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/410"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -46,7 +47,7 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 
 1. **代替の URL や新しい API を探す**：移行先が告知されていることが多い
 2. **リンク元を更新または削除**：古いブックマークや参照を残さない
-3. **クローラ向けにはキャッシュをパージ**：検索エンジンは 410 を受けてインデックスから外す
+3. **検索エンジンにも 410 を見せる**：404 より「もう戻らない」がはっきり伝わる。CDN に古い返事が残っていれば消す
 4. **廃止計画と通知を整える（管理者向け）**：サンセット (Sunset) ヘッダ、deprecation 期間、移行ガイドの提示を順に
 
-<ResponseExample status={410} statusText="Gone" />
+<ResponseExample status={410} />

@@ -4,7 +4,8 @@ name: "Internal Server Error"
 nameJa: "サーバー内部のエラー"
 category: server
 summary: サーバー側で予期しない問題が起きて、リクエストに応えられませんでした。
-synonyms: ["サーバーエラー", "500エラー", "internal server", "サーバー落ちた", "予期しないエラー"]
+visitor: サイト側の不具合です。少し待って開き直します。注文や支払いの途中なら、履歴を先に確かめます。
+synonyms: ["サーバーエラー", "500エラー", "internal server", "サーバー落ちた", "予期しないエラー", "サーバーダウン", "不具合"]
 related: [502, 503, 504]
 commonCauses:
   - title: アプリケーションコードでの未捕捉の例外
@@ -22,7 +23,7 @@ references:
   - label: "MDN: 500 Internal Server Error"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/500"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -32,7 +33,7 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 500 は「サーバーの中で何か予期しない問題が起き、これ以上は答えられない」というサインです。
 教室で言えば、先生が黒板に書こうとしたチョークが折れて、何も書けなくなってしまった——そんな状態に近いかもしれません。
 
-クライアント（あなたのブラウザやアプリ）に非はなく、サーバー側で「想定していなかった事態」が起きています。原因はサーバーログを見ないとわからない、というのが 500 の難しさです。
+クライアント（あなたのブラウザやアプリ）に非はなく、サーバー側で「想定していなかった事態」が起きています。原因は、たいていサーバーログを見ないとわからない、というのが 500 の難しさです。
 
 ## 黒板からのひとこと
 
@@ -44,9 +45,9 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 
 大丈夫、次はこうしてみよう：
 
-1. **時間を置いてリトライ**：一時的なエラーかもしれない。まずもう一度
+1. **時間を置いてもう一度**：一時的なエラーかもしれない。注文や支払いは二重にならないよう、済んでいないかを先に確かめる
 2. **別のページや機能を試す**：サイト全体が落ちているのか、特定の機能だけかを切り分ける
 3. **状況を管理者に伝える**：いつ・どこで・何をしたら出たか。スクリーンショットがあれば最強
 4. **サーバーログを調査（管理者向け）**：直近のデプロイ差分、外部サービスのステータス、エラーログのスタックトレースを順に確認
 
-<ResponseExample status={500} statusText="Internal Server Error" />
+<ResponseExample status={500} />

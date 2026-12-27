@@ -4,11 +4,12 @@ name: "HTTP Version Not Supported"
 nameJa: "HTTPバージョン非対応"
 category: server
 summary: クライアントが使ったHTTPバージョンをサーバーがサポートしていません。
+visitor: ブラウザやアプリを新しくして、開き直します。
 synonyms: ["http version", "505", "バージョン非対応", "プロトコル不一致", "version not supported"]
 related: [426, 501]
 commonCauses:
-  - title: 古い HTTP/0.9 や HTTP/1.0 でリクエスト
-    hint: レガシーなクライアントが現代サーバーへ接続している
+  - title: サーバーが受け付けない版でリクエスト
+    hint: HTTP/2 だけのサーバーに、HTTP/1.1 で接続している、など
   - title: 自作 HTTP クライアントの実装ミス
     hint: バージョン文字列の指定が不正
   - title: プロキシ経由のバージョン書き換え
@@ -21,7 +22,7 @@ references:
   - label: "MDN: 505 HTTP Version Not Supported"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/505"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -48,4 +49,4 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 3. **プロキシのバージョン挙動を確認**：中継で予期せぬダウングレードが起きていないか
 4. **対応バージョンの公開（管理者向け）**：エラー応答や API ドキュメントで対応 HTTP バージョンを明記
 
-<ResponseExample status={505} statusText="HTTP Version Not Supported" />
+<ResponseExample status={505} />

@@ -1,12 +1,17 @@
 ---
 import Icon from '@/components/ui/Icon.astro';
+import { url } from '@/lib/url';
 import SearchField from './SearchField.astro';
 ---
-<button class="btn-chalk btn-chalk--ghost btn-chalk--small" data-search-trigger>
+{/* スクリプトが動かないときは、全件一覧へ進む */}
+<a href={url('errors/')} class="tap gap-1.5" aria-haspopup="dialog" data-search-trigger>
   <Icon name="search" class="size-5" />検索
-</button>
-<dialog class="chalkboard-frame max-w-2xl w-[90%] m-auto backdrop:bg-black/60" data-search-dialog>
-  <div class="chalkboard p-6">
+</a>
+<dialog class="chalkboard-frame search-dialog" aria-label="エラーを探す" closedby="any" data-search-dialog>
+  <div class="chalkboard p-3 sm:p-6">
     <SearchField />
+    <form method="dialog" class="mt-4 text-center">
+      <button class="btn-chalk btn-chalk--ghost btn-chalk--small">閉じる</button>
+    </form>
   </div>
 </dialog>

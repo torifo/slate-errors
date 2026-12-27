@@ -7,6 +7,7 @@ import PrevNext from '@/components/error/PrevNext.astro';
 import RelatedErrors from '@/components/error/RelatedErrors.astro';
 import References from '@/components/error/References.astro';
 import AdSlot from '@/components/ui/AdSlot.astro';
+import { isError } from '@/lib/errors';
 
 export async function getStaticPaths() {
   const errors = await getCollection('errors',
@@ -18,13 +19,14 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+const steps = headings.findLast(h => h.depth === 2)!.slug;
 ---
 <ErrorLayout entry={entry}>
-  <ErrorHero entry={entry} />
+  <ErrorHero entry={entry} steps={steps} />
 
   {entry.data.commonCauses.length > 0 && (
-    <CommonCauses causes={entry.data.commonCauses} />
+    <CommonCauses causes={entry.data.commonCauses} error={isError(entry)} />
   )}
 
   <article class="prose-chalk mx-auto">

@@ -22,7 +22,7 @@ references:
   - label: "MDN: 206 Partial Content"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/206"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -46,7 +46,7 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 
 1. **`Content-Range` を見て位置を把握**：全体のどの範囲かを確認してバッファに入れる
 2. **必要なら追加 Range を要求**：続きが必要なら次のチャンクをリクエスト
-3. **不正な範囲には 416 が返ることを想定**：境界外を要求しないよう注意
-4. **ストリーミングは Range 対応必須 (管理者向け)**：CDN や静的配信サーバーが Range をサポートしているかを確認
+3. **206 以外の返事も想定**：範囲の外を求めると 416、Range に対応しないサーバーなら 200 で全体が返る
+4. **動画や大きなファイルの配信元を確認 (管理者向け)**：CDN や静的配信サーバーが Range に対応していないと、途中からの再生や再開ができない
 
-<ResponseExample status={206} statusText="Partial Content" />
+<ResponseExample status={206} />

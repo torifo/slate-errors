@@ -4,7 +4,8 @@ name: "Temporary Redirect"
 nameJa: "一時的なリダイレクト"
 category: redirection
 summary: 一時的に別のURLへ。HTTPメソッドは変更しない (302との違い)。
-synonyms: ["temporary redirect", "307", "method preserved", "メソッド維持"]
+visitor: ふだんは自動で次のページに進みます。「リダイレクトが繰り返し行われました」と出たら、そのサイトの Cookie を消すと直ることがあります。
+synonyms: ["temporary redirect", "307", "method preserved", "メソッド維持", "転送"]
 related: [302, 308]
 commonCauses:
   - title: 短期的な保守作業中の振り替え
@@ -49,4 +50,4 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 3. **冪等性を意識した API 設計**：再送時の重複処理に備える
 4. **保守期間中などは 307 で安全に振替 (管理者向け)**：302 の曖昧さを避けたいときに有効
 
-<ResponseExample status={307} statusText="Temporary Redirect" />
+<ResponseExample status={307} />

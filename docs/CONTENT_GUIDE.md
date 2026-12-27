@@ -10,7 +10,8 @@
 
 ```
 □ frontmatter 必須項目すべて埋まる (Zodで自動検出)
-□ summary は 120字以内
+□ summary は 120字以内。番号の黒板のいちばん上に出るので、読んだだけで意味が分かる文にする
+□ 4xx・5xx には visitor（ページを見ていて出た人が、まずすること）がある。100字以内
 □ synonyms に最低 日本語2 + 英語1
 □ commonCauses は3件、各 title は名詞句で短く
 □ 教室メタファー使用、合奏/合唱/楽譜/演奏 の語彙ゼロ
@@ -18,7 +19,8 @@
 □ 「解決への歩み」最後のステップは管理者/インフラ視点
 □ related に最低1つ (孤立記事を作らない)
 □ references に RFC か MDN を最低1つ
-□ <ResponseExample> が本文末にある
+□ <ResponseExample status={コード} /> が本文末にあり、src/lib/examples.ts にその番号の例がある
+□ 例の返事が仕様どおり（1xx・204・205・304 に本文を書かない、401 に WWW-Authenticate を付ける、など）
 □ draft: false
 ```
 

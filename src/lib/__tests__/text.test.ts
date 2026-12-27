@@ -8,6 +8,12 @@ describe('phrases()', () => {
     expect(phrases('ゲートウェイから不正な応答')).toEqual(['ゲートウェイから', '不正な', '応答']);
   });
 
+  it('keeps a compound word whole', () => {
+    expect(phrases('第二校舎に引っ越した')).toEqual(['第二校舎に', '引っ越した']);
+    expect(phrases('不正な応答を受け取りました')).toEqual(['不正な', '応答を', '受け取りました']);
+    expect(phrases('正しい使い方を選ぶ')).toEqual(['正しい', '使い方を', '選ぶ']);
+  });
+
   it('keeps every character', () => {
     const text = 'Expect ヘッダの期待が果たせません';
     expect(phrases(text).join('')).toBe(text);

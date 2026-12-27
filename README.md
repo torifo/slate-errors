@@ -1,4 +1,4 @@
-# Slate Errors
+# Slate Errors - 番号から引ける、HTTP エラーの黒板
 
 <!-- tech-stack:start (auto-generated) -->
 <p align="center">
@@ -7,18 +7,24 @@
 </p>
 <!-- tech-stack:end -->
 
-放課後の黒板で、HTTPエラーを学び直す。
+画面に出た番号から、意味・原因・直し方を日本語で調べられるサイトです。放課後の黒板で、HTTPエラーを学び直す。
 
 **開く**: https://riumu.net/slate-errors/
 
 > エラーは間違いではない、発見である。
 
-「Slate Errors」は、HTTP ステータスコード (1xx〜5xx) を **黒板＋チョークの世界観** で日本語学習できるリファレンスサイトです。エラーの意味、原因、対処法を「先生・生徒・職員室」のメタファーでやさしく解き直します。
+<p align="center">
+  <img src="docs/images/home.jpg" alt="入口。黒板に題字と検索の欄がある" width="66%">
+  <img src="docs/images/page.jpg" alt="502 のページ。意味と、ページを見ていて出た人がすることが黒板に書かれている" width="24%">
+</p>
 
-- RFC で定められた 1xx〜5xx のステータスコード 62 件を収録
-- 日本語ファースト、Fuse.js による高速サジェスト検索 (シノニム対応)
-- 完全静的 (Astro + MDX)。サーバーの処理は無く、頁を置くだけで動く
-- 黒板テーマ ＋ チョーク UI (Tailwind v4 / Finger Paint / Kiwi Maru / JetBrains Mono)
+## できること
+
+- 1xx〜5xx の 62 件を、1 つの番号に 1 ページで解説。教室・校庭・プール・渡り廊下のたとえで読めます
+- どのページの黒板にも、意味の 1 文と「ページを見ていて出たら」すること、直し方の手順へのリンクを置いています
+- 番号でも言葉でも引けます（「502」「つながらない」「権限なし」など）。検索は、どのページの上の帯からも開けます
+- 番号ごとに、本物の形のやり取りの例（301 の `Location`、401 の `WWW-Authenticate` など）と、見る所を 1 行で載せています
+- サーバーの処理が無い静的なページで、スクリプトが動かなくても読めます
 
 ## ローカル開発
 
@@ -45,12 +51,12 @@ Node.js は `>=22.12.0` が必要です。パッケージマネージャは pnpm
 ### 新しいエラーページを追加する
 
 1. `src/content/errors/_TEMPLATE.mdx` をコピーして `<code>.mdx` を作成
-2. フロントマター必須項目 (`code` / `name` / `nameJa` / `category` / `summary` / `synonyms` 等) を埋める
-3. 本文セクション (TL;DR / 学校での例え / 何が起きたか / 直し方 / 確認するもの 等) を執筆
-4. `popular: true` を付けるとトップページの「よく訪ねられるエラー」に出る
+2. フロントマター必須項目 (`code` / `name` / `nameJa` / `category` / `summary` / `synonyms` 等) を埋める。4xx・5xx には `visitor`（ページを見ていて出た人がすること）も書く
+3. 本文の 3 つの章 (何が起きたのか / 黒板からのひとこと / 解決への歩み) を書き、`src/lib/examples.ts` にその番号のやり取りの例を足す
+4. `popular: true` を付けるとトップページの「よく訪ねられる番号」に出る
 5. `related: [400, 500]` で関連エラーを相互リンク
 6. `pnpm check:content` で重複コード・孤立 related が無いか確認
-7. `pnpm build` で全ページが正しく生成されることを確認
+7. `pnpm test` と `pnpm build` で、例の抜けが無いことと、全ページが作られることを確認
 
 詳しい執筆ガイド: [`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md)
 
@@ -87,7 +93,7 @@ DEPLOY_HOST=<ssh の名前> portal/deploy.sh     # 組み立てて送る
 | テスト | [Vitest 4](https://vitest.dev/) |
 | 型・整合性 | TypeScript 5 / `astro check` / 自作 `check:content` |
 | 配信 | nginx（riumu.net）。以前の GitHub Pages は転送だけ |
-| フォント | Finger Paint / Kiwi Maru / JetBrains Mono / Pirata One (Google Fonts) |
+| フォント | Finger Paint / Kiwi Maru (Google Fonts)。入口の双子サイトの札だけ JetBrains Mono / Pirata One |
 
 ## ライセンス
 

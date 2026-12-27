@@ -3,7 +3,8 @@ code: 406
 name: "Not Acceptable"
 nameJa: "受け入れ可能な形式がありません"
 category: client
-summary: クライアントが Accept ヘッダで要求した形式をサーバーが提供できません。
+summary: クライアントが求めた形式や言語を、サーバーが用意できません。
+visitor: 別のブラウザで開き直します。直らなければ、サイトの運営者に伝えます。
 synonyms: ["not acceptable", "406", "accept ヘッダ不一致", "受入不可", "形式合わない"]
 related: [415, 400]
 commonCauses:
@@ -21,7 +22,7 @@ references:
   - label: "MDN: 406 Not Acceptable"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/406"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -31,7 +32,7 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 406 は「あなたが受け取りたいと言った形には、こちらは応えられません」というサインです。
 教室で言えば、英訳しか手元にない先生に「日本語で説明して」と頼んだら、「すみません、その形では出せません」と返される——そんな状況に近いです。
 
-クライアントは `Accept` ヘッダで「こういう形式でくれると嬉しい」と希望を出します。サーバーがその希望のうちどれにも対応できないとき、406 が返ります。415 は「送ったボディの形式が非対応」、406 は「受け取りたい形式が非対応」という対称関係です。
+クライアントは `Accept` ヘッダで「こういう形式でくれると嬉しい」と希望を出します。サーバーがその希望のうちどれにも対応できないとき、406 が返ります。406 を返さず、手持ちの形式をそのまま送ってくるサーバーもあります。415 は「送ったボディの形式が非対応」、406 は「受け取りたい形式が非対応」という対称関係です。
 
 ## 黒板からのひとこと
 
@@ -48,4 +49,4 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 3. **ライブラリのデフォルトを確認**：HTTP クライアントが厳しい Accept を自動付与していないか
 4. **ネゴシエーションを設計（管理者向け）**：複数形式の提供方針、Vary ヘッダ、エラー応答での候補提示
 
-<ResponseExample status={406} statusText="Not Acceptable" />
+<ResponseExample status={406} />

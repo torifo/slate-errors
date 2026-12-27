@@ -4,7 +4,8 @@ name: "Unauthorized"
 nameJa: "認証が必要です"
 category: client
 summary: 認証情報がないか、無効なため、リソースにアクセスできません。
-synonyms: ["認証エラー", "ログインしてない", "unauthorized", "トークン切れ", "401"]
+visitor: ログインし直します。パスワードを変えたあとや、しばらく使っていなかったあとに出やすい番号です。
+synonyms: ["認証エラー", "ログインしてない", "unauthorized", "トークン切れ", "401", "ログインが必要", "ログインできない"]
 related: [403, 407]
 commonCauses:
   - title: ログインしていない / セッション切れ
@@ -49,4 +50,4 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 3. **Authorization ヘッダの中身を見る**：`Bearer xxx` の綴り、トークンが切れて欠けていないか
 4. **認証サーバーの状態を確認（管理者向け）**：IdP のヘルス、署名鍵のローテーション、時刻同期 (NTP) のずれを順に
 
-<ResponseExample status={401} statusText="Unauthorized" />
+<ResponseExample status={401} />

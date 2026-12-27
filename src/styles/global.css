@@ -60,9 +60,10 @@
     color: var(--color-chalk-white);
     font-family: var(--font-body);
     line-height: 1.75;
-    font-feature-settings: "palt";
     text-rendering: optimizeLegibility;
   }
+
+  :target { scroll-margin-top: 1rem; }
 
   body {
     background: var(--color-board-deep);

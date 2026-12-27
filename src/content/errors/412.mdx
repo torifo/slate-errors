@@ -4,6 +4,7 @@ name: "Precondition Failed"
 nameJa: "前提条件が満たされません"
 category: client
 summary: If-Match などの前提条件が満たされませんでした。
+visitor: 書いた内容を控えてからページを読み込み直し、入れ直して保存します。
 synonyms: ["precondition", "412", "楽観ロック失敗", "前提失敗", "if-match"]
 related: [428, 409]
 commonCauses:
@@ -48,4 +49,4 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 3. **再送時に新しい If-Match を指定**：取り直した最新の ETag を渡して再リクエスト
 4. **競合検知の方針を整理（管理者向け）**：弱い ETag の扱い、リトライ手順、利用者向けエラーメッセージを整える
 
-<ResponseExample status={412} statusText="Precondition Failed" />
+<ResponseExample status={412} />

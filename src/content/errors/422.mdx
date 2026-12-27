@@ -4,6 +4,7 @@ name: "Unprocessable Content"
 nameJa: "内容を処理できません"
 category: client
 summary: リクエストの形式は正しいですが、内容のセマンティクスに問題があります。
+visitor: 入力した内容を見直します。空のままの欄や、日付・メールアドレスの形を確かめます。
 synonyms: ["unprocessable", "バリデーションエラー", "422", "内容不正", "意味的エラー"]
 related: [400, 409]
 commonCauses:
@@ -49,4 +50,4 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 3. **関連リソースの整合性を確認**：参照先が存在するか、状態遷移として許されるか
 4. **バリデーション仕様を共有（管理者向け）**：API スキーマやエラーフォーマットをドキュメント化し、利用者が自力で直せるようにする
 
-<ResponseExample status={422} statusText="Unprocessable Content" />
+<ResponseExample status={422} />

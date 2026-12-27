@@ -4,7 +4,8 @@ name: "Content Too Large"
 nameJa: "リクエストが大きすぎます"
 category: client
 summary: リクエストボディのサイズがサーバーの上限を超えています。
-synonyms: ["too large", "ペイロード超過", "アップロード失敗", "413", "サイズオーバー"]
+visitor: 送るファイルを小さくします。写真なら縮める、動画なら短く切るかリンクで渡します。
+synonyms: ["too large", "ペイロード超過", "アップロード失敗", "413", "サイズオーバー", "ファイルが大きい", "容量オーバー", "アップロードできない"]
 related: [414, 431]
 commonCauses:
   - title: アップロードファイルがサイズ上限を超過
@@ -22,7 +23,7 @@ references:
   - label: "MDN: 413 Content Too Large"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/413"
     source: mdn
-updatedAt: 2026-12-25
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -32,7 +33,7 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 413 は「送ろうとしている荷物が、受け取り口の許容サイズを超えています」というサインです。
 教室で言えば、提出する宿題のノートが分厚すぎて、先生の鞄に入らない——そんな状況に近いかもしれません。サーバーは中身を読む前に、入口で「これは無理」と返します。
 
-上限はサーバー側、リバースプロキシ側、アプリ側それぞれに設定されていることが多く、どこで弾かれているかで対処も変わります。基本は「分割するか、軽くするか」の二択です。一時的な制限のときは `Retry-After` ヘッダが付き、いつ送り直せばよいかを教えてくれます。
+上限はサーバー側、リバースプロキシ側、アプリ側それぞれに設定されていることが多く、どこで弾かれているかで対処も変わります。基本は「分割するか、軽くするか」の二択です。一時的な制限のときは、いつ送り直せばよいかを `Retry-After` ヘッダで教えてくれることがあります。
 
 ## 黒板からのひとこと
 
@@ -45,8 +46,8 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 大丈夫、次はこうしてみよう：
 
 1. **送るデータを軽くする**：画像なら圧縮・解像度ダウン、JSON なら不要フィールドを削る
-2. **分割アップロードに切り替える**：multipart や chunked、resumable upload など
+2. **分割アップロードに切り替える**：サーバーが対応していれば、何回かに分けて送る方式を使う。1 回で送る形のままでは、上限は変わらない
 3. **どこの上限で弾かれているか特定**：プロキシのログ、アプリのログ、エラー本文を見比べる
 4. **上限値を見直す（管理者向け）**：プロキシとアプリの両方で整合させ、業務要件に合った値に調整
 
-<ResponseExample status={413} statusText="Content Too Large" />
+<ResponseExample status={413} />

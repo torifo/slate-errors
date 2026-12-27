@@ -3,7 +3,8 @@ code: 424
 name: "Failed Dependency"
 nameJa: "依存先が失敗しました"
 category: client
-summary: 直前の操作が失敗したため、このリクエストも実行できませんでした。
+summary: もとになる別の操作が失敗したため、この操作も実行できませんでした。
+visitor: 一緒に頼んだ別の操作が失敗しています。424 ではないほうのエラーを直してから、やり直します。
 synonyms: ["failed dependency", "424", "依存失敗", "前提失敗", "連鎖失敗"]
 related: [409, 423]
 commonCauses:
@@ -48,4 +49,4 @@ WebDAV のバッチ更新や、トランザクションを跨ぐ操作でよく�
 3. **バッチ単位で見直す**：依存関係の順序や、失敗時の挙動（中止/継続）を整理
 4. **オーケストレーション設計を確認（管理者向け）**：トランザクション境界、リトライポリシー、補償処理 (saga) の方針を整える
 
-<ResponseExample status={424} statusText="Failed Dependency" />
+<ResponseExample status={424} />

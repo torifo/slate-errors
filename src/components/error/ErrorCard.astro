@@ -5,31 +5,33 @@ import { url } from '@/lib/url';
 
 interface Props {
   entry: ErrorEntry;
-  compact?: boolean;
-  /** 名前と説明の代わりに、よくある原因を出す（入口用。「Not Found」などを並べると、Google が「見つかりません」の頁と間違える） */
-  causes?: boolean;
+  /**
+   * list: 全件一覧（説明は広い画面だけ）、related: 似ているケース、
+   * causes: 入口。名前の代わりに、よくある原因を出す（「Not Found」などを並べると、Google が「見つかりません」のページと間違える）
+   */
+  kind: 'list' | 'related' | 'causes';
 }
-const { entry, compact = false, causes = false } = Astro.props;
-const href = url(`errors/${entry.data.code}/`);
+const { entry, kind } = Astro.props;
+const { code, name, nameJa, summary, commonCauses } = entry.data;
+const small = kind === 'related';
 ---
-<a href={href} class={`card-chalk chalkboard ${compact ? 'p-3' : 'p-4 sm:p-5'}`}>
+<a href={url(`errors/${code}/`)} class={`card-chalk chalkboard ${small ? 'p-3' : 'p-4 sm:p-5'}`}>
   <div class="flex items-center gap-3">
-    <span class={`chalk-text-amber font-display ${compact ? 'text-xl min-w-10' : 'text-3xl min-w-[3.9rem]'}`}>{entry.data.code}</span>
-    {causes ? (
+    <span class={`chalk-text-amber font-display ${small ? 'text-xl min-w-10' : 'text-3xl min-w-[3.9rem]'}`}>{code}</span>
+    {kind === 'causes' ? (
       <p class="text-sm text-[var(--color-chalk-dust)]">よくある原因</p>
     ) : (
       <div>
-        <div class="text-[var(--color-chalk-amber)] text-sm">{entry.data.name}</div>
-        <div class="text-[var(--color-chalk-white)] text-base"><Phrases text={entry.data.nameJa} /></div>
+        <div class="text-[var(--color-chalk-amber)] text-sm">{name}</div>
+        <div class="text-[var(--color-chalk-white)] text-base"><Phrases text={nameJa} /></div>
       </div>
     )}
   </div>
-  {causes && (
+  {kind === 'causes' ? (
     <ul class="mt-2 list-disc pl-5 text-sm text-[var(--color-chalk-white)]">
-      {entry.data.commonCauses.slice(0, 2).map(c => <li><Phrases text={c.title} /></li>)}
+      {commonCauses.slice(0, 2).map(c => <li><Phrases text={c.title} /></li>)}
     </ul>
-  )}
-  {!compact && !causes && (
-    <p class="mt-2 text-sm text-[var(--color-chalk-dust)]"><Phrases text={entry.data.summary} /></p>
+  ) : (
+    <p class:list={['mt-2 text-sm text-[var(--color-chalk-dust)]', kind === 'list' && 'max-sm:hidden']}><Phrases text={summary} /></p>
   )}
 </a>

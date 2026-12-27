@@ -4,6 +4,7 @@ name: "I'm a teapot"
 nameJa: "私はティーポットです"
 category: client
 summary: RFC 2324 のジョークステータス。コーヒーを淹れろと言われたティーポット。
+visitor: 遊び心で返された番号です。端末の故障ではありません。
 synonyms: ["teapot", "418", "ジョーク", "april fool", "ティーポット"]
 related: [400]
 commonCauses:
@@ -21,7 +22,7 @@ references:
   - label: "MDN: 418 I'm a teapot"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/418"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -29,7 +30,7 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 ## 何が起きたのか？
 
 418 は「コーヒーを淹れてほしいと頼まれたけれど、自分はティーポットなので無理です」というサインです。
-真面目な仕様の中に紛れ込んだ、HTTP 唯一のジョークステータスです。1998 年のエイプリルフールに公開された RFC 2324 (Hyper Text Coffee Pot Control Protocol) で定義されました。
+真面目な仕様の中に紛れ込んだ、ジョークのステータスです。いまの HTTP の仕様（RFC 9110）では、ほかの意味に使わないよう「未使用」の番号として取ってあります。1998 年のエイプリルフールに公開された RFC 2324 (Hyper Text Coffee Pot Control Protocol) で定義されました。
 
 実務でこのコードに出会うことは稀で、出会ったとしてもアプリ独自のイースターエッグかボット対策である場合がほとんどです。番号は 451 (Unavailable For Legal Reasons) と少しだけ似ていますが、こちらは華氏 451 度の本のほうにちなんだ別コードです。
 
@@ -48,4 +49,4 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 3. **404 や 400 と取り違えていないか確認**：たまにフレームワークの遊びで返すことも
 4. **API 設計のユーモアと節度（管理者向け）**：ジョークコードの利用は社内ガイドラインを揃えてから
 
-<ResponseExample status={418} statusText="I'm a teapot" />
+<ResponseExample status={418} />

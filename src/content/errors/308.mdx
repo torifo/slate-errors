@@ -4,7 +4,8 @@ name: "Permanent Redirect"
 nameJa: "恒久的なリダイレクト"
 category: redirection
 summary: 恒久的に別のURLへ。HTTPメソッドを変更しない (301との違い)。
-synonyms: ["permanent redirect", "308", "method preserved", "メソッド維持"]
+visitor: ふだんは自動で次のページに進みます。「リダイレクトが繰り返し行われました」と出たら、そのサイトの Cookie を消すと直ることがあります。
+synonyms: ["permanent redirect", "308", "method preserved", "メソッド維持", "転送", "引っ越し"]
 related: [301, 307]
 commonCauses:
   - title: API エンドポイントを恒久的に移転
@@ -49,4 +50,4 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 3. **キャッシュやブックマークも更新**：恒久移動なので長く効く
 4. **API 移行は 308 を基本に検討 (管理者向け)**：301 の曖昧さを避け、メソッド保持を保証する
 
-<ResponseExample status={308} statusText="Permanent Redirect" />
+<ResponseExample status={308} />

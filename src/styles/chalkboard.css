@@ -33,11 +33,6 @@
 /* ─────────────────────────────────────────────
  * Chalk text effects
  * ───────────────────────────────────────────── */
-.chalk-text {
-  text-shadow:
-    0 0 1px rgba(255, 255, 255, 0.15),
-    0 0 6px rgba(244, 236, 216, 0.08);
-}
 .chalk-text-amber {
   text-shadow:
     0 0 1px rgba(242, 201, 76, 0.3),
@@ -55,22 +50,6 @@
 }
 /* 360px でも 1 行に収まる題字 */
 .chalk-title { font-size: clamp(1.9rem, 10vw, var(--text-5xl)); }
-
-.eraser-mark {
-  height: 1.5rem;
-  background:
-    linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(255, 255, 255, 0.05) 20%,
-      rgba(255, 255, 255, 0.08) 50%,
-      rgba(255, 255, 255, 0.05) 80%,
-      transparent 100%
-    );
-  filter: blur(2px);
-  border: none;
-  margin: 2rem 0;
-}
 
 .chalk-underline {
   text-decoration: underline wavy var(--color-chalk-amber);
@@ -198,6 +177,32 @@
   cursor: pointer;
 }
 
+/* 上の帯から開く検索の黒板 */
+.search-dialog {
+  width: min(42rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: 1rem auto auto;
+  padding: clamp(0.5rem, 2.5vw, 1.25rem);
+  color: var(--color-chalk-white);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transform: translateY(-0.75rem);
+  transition: opacity 180ms var(--ease-chalk), transform 180ms var(--ease-chalk), overlay 180ms allow-discrete, display 180ms allow-discrete;
+}
+.search-dialog::backdrop { background: rgba(0, 0, 0, 0.65); }
+.search-dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .search-dialog[open] {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+}
+html:has(.search-dialog[open]) { overflow: hidden; }
+
 /* 検索の結果 1 件 */
 .search-hit {
   display: grid;
@@ -271,7 +276,7 @@
 }
 .prose-chalk strong {
   color: var(--color-chalk-amber);
-  font-weight: 500;
+  font-weight: inherit;
 }
 .prose-chalk blockquote {
   border: 1px dashed var(--color-chalk-dust);
@@ -290,6 +295,11 @@
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   line-height: 1.6;
+}
+/* やり取りの例で、見てほしい行 */
+.chalk-mark {
+  background: none;
+  color: var(--color-chalk-amber);
 }
 @media (width < 40rem) {
   .prose-chalk pre {

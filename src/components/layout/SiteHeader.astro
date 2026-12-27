@@ -1,17 +1,20 @@
 ---
+import SearchBox from '@/components/search/SearchBox.astro';
 import { url } from '@/lib/url';
 
 interface Props {
   currentPath?: string;
 }
 const { currentPath = '/' } = Astro.props;
+const isList = currentPath === '/errors/';
 ---
 <header class="border-b border-dashed border-[var(--color-chalk-dust)] mb-8">
   <div class="max-w-5xl mx-auto px-4 py-2 flex items-center justify-between">
     <a href={url('')} class="tap !no-underline font-display text-xl chalk-text-amber">Slate Errors</a>
     {currentPath !== '/' && (
-      <nav aria-label="サイト内">
-        <a href={url('errors/')} class="tap" aria-current={currentPath === '/errors/' ? 'page' : undefined}>全件一覧</a>
+      <nav aria-label="サイト内" class="flex gap-4 sm:gap-6">
+        {!isList && <SearchBox />}
+        <a href={url('errors/')} class="tap" aria-current={isList ? 'page' : undefined}>全件一覧</a>
       </nav>
     )}
   </div>

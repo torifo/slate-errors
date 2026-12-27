@@ -3,12 +3,13 @@ code: 431
 name: "Request Header Fields Too Large"
 nameJa: "ヘッダが大きすぎます"
 category: client
-summary: リクエストヘッダの合計サイズがサーバー上限を超えています。
-synonyms: ["header too large", "431", "クッキー大きすぎ", "ヘッダ超過", "header overflow"]
+summary: リクエストヘッダが、サーバーの受け取れる大きさを超えています。
+visitor: そのサイトの Cookie を消して開き直します。ログインし直しになることがあります。
+synonyms: ["header too large", "431", "クッキー大きすぎ", "ヘッダ超過", "header overflow", "cookie", "クッキー"]
 related: [413, 414]
 commonCauses:
   - title: Cookie が肥大化している
-    hint: 第三者 Cookie や複数サブドメインの Cookie が合算されている
+    hint: サブドメインで共有する Cookie が積み重なっている
   - title: 認証トークン (JWT) が大きい
     hint: クレームを詰め込みすぎて Authorization ヘッダが膨れている
   - title: カスタムヘッダの増えすぎ
@@ -21,7 +22,7 @@ references:
   - label: "MDN: 431 Request Header Fields Too Large"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/431"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -43,9 +44,9 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 
 大丈夫、次はこうしてみよう：
 
-1. **Cookie を整理**：不要なドメインの Cookie を削除、サイズの大きいものを見直す
+1. **Cookie を整理**：ブラウザで見ているなら、そのサイトの Cookie を消して開き直す（ログインし直しになる）。作っているなら、大きいものを見直す
 2. **JWT のクレームを減らす**：必要最小限の情報だけに絞り、残りはサーバー側で解決
 3. **カスタムヘッダを点検**：デバッグ用やトレース用が本番に漏れていないか
 4. **ヘッダ上限の運用を整える（管理者向け）**：プロキシ・サーバーの max_header_size、エラー応答での原因明示
 
-<ResponseExample status={431} statusText="Request Header Fields Too Large" />
+<ResponseExample status={431} />

@@ -4,7 +4,8 @@ name: "Too Many Requests"
 nameJa: "リクエストが多すぎます"
 category: client
 summary: 短時間にあまりにも多くのリクエストを送ったため制限されました。
-synonyms: ["rate limit", "429", "レートリミット", "リトライ過多", "スロットリング"]
+visitor: 続けて押さずに待ちます。待ち時間が書かれていればその間、無ければ数分置いてから開き直します。
+synonyms: ["rate limit", "429", "レートリミット", "リトライ過多", "スロットリング", "送りすぎ", "回数制限", "連打", "アクセス制限"]
 related: [503, 408]
 commonCauses:
   - title: クライアントのリトライが暴走
@@ -22,7 +23,7 @@ references:
   - label: "MDN: 429 Too Many Requests"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/429"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -38,15 +39,15 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 
 教室では、手が早い子の質問ばかりに先生が応えると、他の生徒の番が回ってこなくなります。だから先生は意識的に「いったん他の人の質問を聞こうね」と整理する。429 もそれと同じで、サーバーがリソースを公平に配るための調整です。
 
-このときに大切なのは、リトライの間隔を少しずつ広げていく「指数バックオフ」と呼ばれる作法です。1 秒、2 秒、4 秒と待ち時間を倍にしていくと、サーバーへの負荷も自分の成功率も両方上がります。
+このときに大切なのは、リトライの間隔を少しずつ広げていく「指数バックオフ」と呼ばれる作法です。1 秒、2 秒、4 秒と待ち時間を倍にしていくと、サーバーへの負荷が下がり、自分の成功率も上がります。
 
 ## 解決への歩み
 
 大丈夫、次はこうしてみよう：
 
-1. **Retry-After を読む**：指定された秒数だけ素直に待つ
+1. **Retry-After を読む**：秒数ならその間、日時ならその時刻まで素直に待つ
 2. **指数バックオフで再送**：1 秒、2 秒、4 秒……とリトライ間隔を広げ、ジッタも入れる
 3. **同時並列度を下げる**：バッチのワーカ数やスレッド数を絞り、ピークを平す
 4. **レート制限の設計を見直す（管理者向け）**：ユーザー別/IP 別/APIキー別の上限、429 の理由を返すヘッダ整備、利用者向けドキュメントの整理
 
-<ResponseExample status={429} statusText="Too Many Requests" />
+<ResponseExample status={429} />

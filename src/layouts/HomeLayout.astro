@@ -11,6 +11,7 @@ interface Props {
 const { title = "Slate Errors", description, path = "/" } = Astro.props;
 ---
 <BaseLayout title={title} description={description} path={path}>
+  <slot name="head" slot="head" />
   <SiteHeader currentPath={path} />
   <main id="main" class="max-w-5xl mx-auto px-4">
     <slot />

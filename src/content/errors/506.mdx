@@ -1,9 +1,10 @@
 ---
 code: 506
 name: "Variant Also Negotiates"
-nameJa: "バリアントも選択肢に"
+nameJa: "内容の選び分けの設定ミス"
 category: server
 summary: 選ばれた候補がまた選び分けを始めてしまう、サーバーの設定ミスです。
+visitor: サイト側の設定ミスです。待っても直らなければ、運営者に伝えます。
 synonyms: ["variant", "506", "ネゴシエーション", "循環設定", "transparent content negotiation"]
 related: [500]
 commonCauses:
@@ -18,7 +19,7 @@ references:
   - label: "RFC 2295 §8.1"
     url: "https://www.rfc-editor.org/rfc/rfc2295#section-8.1"
     source: rfc
-updatedAt: 2026-12-25
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -45,4 +46,4 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 3. **別のリソースで動作確認**：影響範囲が一部か全体かを切り分ける
 4. **バリアント設定を修正（管理者向け）**：type-map ファイル、MultiViews、動的バリアントの参照グラフを点検
 
-<ResponseExample status={506} statusText="Variant Also Negotiates" />
+<ResponseExample status={506} />

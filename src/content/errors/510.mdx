@@ -4,6 +4,7 @@ name: "Not Extended"
 nameJa: "拡張が必要"
 category: server
 summary: リクエストに必要な拡張が足りないため、サーバーが応じられません。
+visitor: 見ている側で直せることは、ほとんどありません。運営者に番号を伝えます。
 synonyms: ["not extended", "510", "拡張不足", "extension required", "拡張未対応"]
 related: [501]
 commonCauses:
@@ -45,4 +46,4 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 3. **代替手段を検討**：標準仕様で同等の機能を実現できないか探す
 4. **拡張サポートの方針を整理（管理者向け）**：必要な拡張の有無、利用者向けドキュメント、エラー応答の整備
 
-<ResponseExample status={510} statusText="Not Extended" />
+<ResponseExample status={510} />

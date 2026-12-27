@@ -1,10 +1,14 @@
+// 「引っ越す」「受け取る」「使い方」のように、送りがなの次に漢字が続いて 1 つの語になる所
+const COMPOUND = '(?<=[一-鿿][きぎしちびみりえけげべめれ]|[使問食払洗追]い|っ)[一-鿿]';
+const BREAK = new RegExp(`(?<=[ぁ-ん、。])(?!${COMPOUND})(?=[^ぁ-んー、。）」\\s])`);
+
 /**
  * 日本語の文を、語の途中で折り返さないよう、ひらがな・読点の次で分ける
  * @param {string} text
  * @returns {string[]}
  */
 export const phrases = (text) =>
-  text.split(/(?<=[ぁ-ん、。])(?=[^ぁ-んー、。）」\s])/);
+  text.split(BREAK);
 
 const WBR = { type: 'element', tagName: 'wbr', properties: {}, children: [] };
 

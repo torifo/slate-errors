@@ -46,8 +46,8 @@ vi.mock('astro:content', () => ({
 }));
 
 import {
-  getAllErrors, getErrorByCode, getPopularErrors,
-  getPrevNext, getRelated, groupByCategory, groupByAllCategories,
+  getAllErrors, getPopularErrors,
+  getPrevNext, getRelated, groupByAllCategories,
 } from '../errors';
 
 describe('getAllErrors', () => {
@@ -60,18 +60,6 @@ describe('getAllErrors', () => {
   it('returns sorted by code ascending', async () => {
     const errors = await getAllErrors();
     expect(errors.map(e => e.data.code)).toEqual([100, 200, 301, 403, 404, 500]);
-  });
-});
-
-describe('getErrorByCode', () => {
-  it('returns the matching error', async () => {
-    const e = await getErrorByCode(404);
-    expect(e?.data.name).toBe('Not Found');
-  });
-
-  it('returns undefined for unknown code', async () => {
-    const e = await getErrorByCode(999);
-    expect(e).toBeUndefined();
   });
 });
 
@@ -112,15 +100,6 @@ describe('getRelated', () => {
   it('preserves order of input codes', async () => {
     const r = await getRelated([500, 404]);
     expect(r.map(e => e.data.code)).toEqual([500, 404]);
-  });
-});
-
-describe('groupByCategory', () => {
-  it('splits entries by client/server', async () => {
-    const all = await getAllErrors();
-    const { client, server } = groupByCategory(all);
-    expect(client.map(e => e.data.code)).toEqual([403, 404]);
-    expect(server.map(e => e.data.code)).toEqual([500]);
   });
 });
 

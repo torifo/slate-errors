@@ -4,6 +4,7 @@ name: "Precondition Required"
 nameJa: "前提条件が必要です"
 category: client
 summary: 楽観的ロックなどの前提条件 (If-Match) を含めずにリクエストはできません。
+visitor: 書いた内容を控えてからページを読み込み直し、入れ直して保存します。続くなら、運営者に伝えます。
 synonyms: ["precondition required", "428", "etag必須", "if-match 必須", "前提必須"]
 related: [412, 409]
 commonCauses:
@@ -21,7 +22,7 @@ references:
   - label: "MDN: 428 Precondition Required"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/428"
     source: mdn
-updatedAt: 2026-12-25
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -44,8 +45,8 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 大丈夫、次はこうしてみよう：
 
 1. **GET でリソースと ETag を取得**：最新の状態と ETag を手元に置く
-2. **If-Match に ETag を入れて再送**：取得した ETag をそのまま付ける
+2. **If-Match に ETag を入れて再送**：取り直した中身に自分の変更を入れ直してから、その ETag を付ける。ETag だけ新しくすると、ほかの人の変更を消してしまう
 3. **クライアントで ETag を保持する仕組み**：取得時に保存し、更新時に必ず添付する
 4. **必須化の仕様を整理（管理者向け）**：どのエンドポイントで ETag 必須か、エラー応答に手順を含める
 
-<ResponseExample status={428} statusText="Precondition Required" />
+<ResponseExample status={428} />

@@ -4,15 +4,16 @@ name: "Unsupported Media Type"
 nameJa: "サポートされないメディアタイプです"
 category: client
 summary: リクエストの Content-Type にサーバーが対応していません。
+visitor: ファイルの種類を確かめて、受け付けている形式に変えて送り直します。
 synonyms: ["unsupported media", "415", "content-type 非対応", "メディアタイプ", "型違い"]
 related: [400, 406]
 commonCauses:
   - title: JSON を期待する API に form-urlencoded を送っている
-    hint: Content-Type と実際のボディ形式が食い違っている
+    hint: ログイン画面のフォームと同じ送り方では、受け付けない API がある
   - title: ファイルアップロードで非対応の MIME タイプ
     hint: 画像 API なのに PDF を送っている、など
   - title: Content-Type ヘッダの書き間違い
-    hint: 大小文字、charset の付け方、typo を見直す
+    hint: application/json の綴りや charset の付け方を見直す
 rfc: "9110"
 references:
   - label: "RFC 9110 §15.5.16"
@@ -21,14 +22,14 @@ references:
   - label: "MDN: 415 Unsupported Media Type"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/415"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
 
 ## 何が起きたのか？
 
-415 は「中身は受け取ったけれど、その形式は私たちには扱えません」というサインです。
+415 は「送ってくれた中身の形式は、私たちには扱えません」というサインです。
 教室で言えば、水彩画の授業に粘土だけを持ってきてしまった——道具自体は立派でも、その日の授業の道具立てに合っていなかった、そんな場面です。
 
 サーバーが受け付ける `Content-Type` を超えた形式が来たとき、415 は「形式から見直してほしい」と返します。中身そのものの善し悪しは判定していません。だから JSON を期待しているところに XML を送っても、内容が完璧でも 415 で止まります。
@@ -48,4 +49,4 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 3. **API ドキュメントで対応形式を確認**：受け付ける MIME タイプの一覧を確認
 4. **対応形式を明記（管理者向け）**：エラー応答に Accept ヘッダを返し、ドキュメントにも対応形式を整理
 
-<ResponseExample status={415} statusText="Unsupported Media Type" />
+<ResponseExample status={415} />

@@ -1,5 +1,6 @@
 ---
 import HomeLayout from '@/layouts/HomeLayout.astro';
+import SearchBar from '@/components/search/SearchBar.astro';
 import ErrorGroup from '@/components/error/ErrorGroup.astro';
 import { categories, getAllErrors, groupByAllCategories } from '@/lib/errors';
 
@@ -15,6 +16,7 @@ const omakeCount = informational.length + success.length + redirection.length;
   <header class="my-8 text-center">
     <h1 class="text-3xl chalk-text-amber chalk-underline">全件一覧</h1>
     <p class="text-[var(--color-chalk-dust)] mt-3 break-keep">まずはエラー、<wbr />それから教室の外の施設たち</p>
+    <div class="text-left"><SearchBar /></div>
     <nav class="mt-5 flex flex-wrap justify-center gap-2" aria-label="番号の分類へ">
       {Object.entries(categories).map(([id, { range }]) => (
         <a href={`#${id}`} class="btn-chalk btn-chalk--ghost btn-chalk--small">{range}</a>

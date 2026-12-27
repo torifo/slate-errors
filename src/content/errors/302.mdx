@@ -4,7 +4,8 @@ name: "Found"
 nameJa: "一時的にあちらにあります"
 category: redirection
 summary: リソースは見つかったが、現在は別の場所にある (一時的)。
-synonyms: ["found", "302", "一時リダイレクト", "一時移動"]
+visitor: ふだんは自動で次のページに進みます。「リダイレクトが繰り返し行われました」と出たら、そのサイトの Cookie を消すと直ることがあります。
+synonyms: ["found", "302", "一時リダイレクト", "一時移動", "転送", "引っ越し"]
 related: [301, 307, 303]
 commonCauses:
   - title: メンテナンス時の一時退避ページ
@@ -22,7 +23,7 @@ references:
   - label: "MDN: 302 Found"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/302"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -44,9 +45,9 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 
 案内に従うときの一歩：
 
-1. **`Location` ヘッダのURLへ移動**：そのリクエストはそちらで完了させる
+1. **`Location` ヘッダのURLへ移動**：書かれた行き先に、新しくリクエストを送る
 2. **元の URL は記憶しておく**：恒久移動ではないので参照は残す
-3. **メソッドの扱いに注意**：POST→GET に変わる古い実装が多いため明示的に確認
+3. **メソッドの扱いに注意**：いまのブラウザも POST を GET に変えて送り直すため、変えたくないなら 307 を使う
 4. **用途に応じて 303 や 307 を選ぶ (管理者向け)**：意図がはっきりするコードに置き換えると安全
 
-<ResponseExample status={302} statusText="Found" />
+<ResponseExample status={302} />

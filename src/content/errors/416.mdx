@@ -4,13 +4,14 @@ name: "Range Not Satisfiable"
 nameJa: "範囲が満たせません"
 category: client
 summary: Range ヘッダで指定した範囲が、リソースの範囲外です。
+visitor: ダウンロードがもう終わっていないかを確かめます。途中で止まっているなら、初めからやり直します。
 synonyms: ["range", "416", "レンジ要求失敗", "範囲外", "range not satisfiable"]
 related: [400, 413]
 commonCauses:
   - title: ファイルサイズより大きい範囲を要求
     hint: ダウンロードレジューム時の bytes= 指定が実サイズを超えている
   - title: マルチパート Range の不正な組み合わせ
-    hint: 範囲が重なっていたり、開始>終了になっている
+    hint: 開始が終了より後ろになっている
   - title: 細かい範囲を一度に求めすぎ
     hint: 小さな範囲や重なった範囲が多いと、断られることがある
 rfc: "9110"
@@ -21,7 +22,7 @@ references:
   - label: "MDN: 416 Range Not Satisfiable"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/416"
     source: mdn
-updatedAt: 2026-12-25
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -44,8 +45,8 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 大丈夫、次はこうしてみよう：
 
 1. **リソースのサイズを取り直す**：HEAD リクエストで Content-Length を再確認
-2. **Range の範囲を修正**：実サイズ以下に収まる開始/終了を指定
+2. **Range の範囲を修正**：開始位置を実サイズより小さくする。位置は 0 から数えるため、12 バイトのファイルなら 0〜11
 3. **レジューム情報をリセット**：ダウンローダのキャッシュやチェックポイントを更新
 4. **Range の挙動を確認（管理者向け）**：Accept-Ranges、ETag/Last-Modified の整合、CDN のキャッシュキーを点検
 
-<ResponseExample status={416} statusText="Range Not Satisfiable" />
+<ResponseExample status={416} />

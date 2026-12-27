@@ -3,14 +3,15 @@ code: 425
 name: "Too Early"
 nameJa: "早すぎます"
 category: client
-summary: リクエストがまだ処理されるべき段階にありません。
+summary: 安全な接続が整う前に届いたため、サーバーが処理を見合わせました。
+visitor: ページを読み込み直します。たいてい、次は通ります。
 synonyms: ["too early", "425", "リプレイ攻撃防止", "早すぎ", "early data"]
 related: [408, 503]
 commonCauses:
   - title: TLS 1.3 の 0-RTT (Early Data) で送ったリクエスト
-    hint: リプレイ攻撃のリスクがあるため、サーバー側で受け付けを保留
-  - title: セッション再開時のレース条件
-    hint: ハンドシェイク完了前にデータが届いている
+    hint: リプレイ攻撃のリスクがあるため、サーバー側で処理を断っている
+  - title: 一度つないだ相手への、つなぎ直し
+    hint: 相手が許していれば、2 回目からの接続では、あいさつ（ハンドシェイク）が終わる前にデータを送れる
   - title: クライアントの自動最適化
     hint: HTTP クライアントが安全でないリクエストにも 0-RTT を使っている
 rfc: "8470"
@@ -21,7 +22,7 @@ references:
   - label: "MDN: 425 Too Early"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/425"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -48,4 +49,4 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 3. **リクエストの冪等性を確認**：副作用のある操作には 0-RTT を使わない
 4. **TLS 設定を整理（管理者向け）**：0-RTT を許可するエンドポイント、許容するメソッドを明確化
 
-<ResponseExample status={425} statusText="Too Early" />
+<ResponseExample status={425} />

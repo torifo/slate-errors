@@ -4,6 +4,7 @@ name: "Proxy Authentication Required"
 nameJa: "プロキシ認証が必要です"
 category: client
 summary: クライアントとサーバーの間にあるプロキシで認証が必要です。
+visitor: 会社や学校のネットワークで出たら、プロキシの ID とパスワードを入れ直します。分からなければ、ネットワークの管理者に聞きます。
 synonyms: ["proxy auth", "407", "プロキシ認証", "proxy authentication", "認証プロキシ"]
 related: [401, 403]
 commonCauses:
@@ -48,4 +49,4 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 3. **Proxy-Authenticate ヘッダを読む**：Basic、NTLM、Negotiate など方式に応じた対応を
 4. **プロキシのログを確認（管理者向け）**：認証失敗の理由、対象 URL、利用者名から原因を切り分ける
 
-<ResponseExample status={407} statusText="Proxy Authentication Required" />
+<ResponseExample status={407} />

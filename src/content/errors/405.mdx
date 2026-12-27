@@ -4,6 +4,7 @@ name: "Method Not Allowed"
 nameJa: "このメソッドは許可されていません"
 category: client
 summary: URLは存在しますが、使ったHTTPメソッド (GET/POST等) が許可されていません。
+visitor: 前のページに戻って、ボタンやフォームからやり直します。
 synonyms: ["method not allowed", "メソッド不正", "POST禁止", "405", "GETしか受け付けない"]
 related: [400, 501]
 commonCauses:
@@ -22,7 +23,7 @@ references:
   - label: "MDN: 405 Method Not Allowed"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/405"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -32,7 +33,7 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 405 は「URL は確かに合っているけれど、その入り方は許していません」というサインです。
 教室で言えば、正しい教室の前まで来たのに、見学用の出入口から授業に乱入してしまった——そんな状況です。サーバーは「場所」は認識しています。問題は「やり方」のほうです。
 
-レスポンスには `Allow` ヘッダが付いていることが多く、そこに「ここでは GET と HEAD だけ受け付けます」のように、許可されているメソッドが書かれています。まずはそのヘッダを読むのが近道です。
+レスポンスには `Allow` ヘッダを付ける決まりで、そこに「ここでは GET と HEAD だけ受け付けます」のように、許可されているメソッドが書かれています。まずはそのヘッダを読むのが近道です。
 
 ## 黒板からのひとこと
 
@@ -49,4 +50,4 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 3. **API ドキュメントと突き合わせる**：仕様変更で PUT が PATCH に変わったケースもよくある
 4. **ルーティング設定を確認（管理者向け）**：フレームワークのルート定義、リバースプロキシのメソッド制限を順に
 
-<ResponseExample status={405} statusText="Method Not Allowed" />
+<ResponseExample status={405} />

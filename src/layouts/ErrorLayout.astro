@@ -2,14 +2,16 @@
 import BaseLayout from '@/components/layout/BaseLayout.astro';
 import SiteHeader from '@/components/layout/SiteHeader.astro';
 import SiteFooter from '@/components/layout/SiteFooter.astro';
-import type { ErrorEntry } from '@/lib/errors';
+import { isError, type ErrorEntry } from '@/lib/errors';
 
 interface Props {
   entry: ErrorEntry;
 }
 const { entry } = Astro.props;
-const title = `${entry.data.code} ${entry.data.name}`;
-const description = entry.data.summary;
+const { code, name, nameJa, summary, commonCauses } = entry.data;
+const error = isError(entry);
+const title = `${code} ${name}（${nameJa}）の${error ? '原因と直し方' : '意味'}`;
+const description = `${summary}${error ? 'よくある原因' : 'よくある場面'}：${commonCauses.map(c => c.title).join('、')}。`;
 ---
 <BaseLayout title={title} description={description} path={`/errors/${entry.data.code}/`}>
   <SiteHeader currentPath={`/errors/${entry.data.code}/`} />

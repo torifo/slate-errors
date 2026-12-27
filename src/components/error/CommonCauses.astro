@@ -5,11 +5,11 @@ interface CommonCause {
   title: string;
   hint?: string;
 }
-interface Props { causes: CommonCause[]; }
-const { causes } = Astro.props;
+interface Props { causes: CommonCause[]; error: boolean; }
+const { causes, error } = Astro.props;
 ---
 <section class="my-8 chalkboard p-5 sm:p-6">
-  <h2 class="text-lg chalk-text-amber mb-3 break-keep">まずは確認：<wbr />よくある原因 TOP{causes.length}</h2>
+  <h2 class="text-base sm:text-lg chalk-text-amber mb-3 break-keep">{error ? <>まずは確認：<wbr />よくある原因 TOP{causes.length}</> : <>どんなときに返る？<wbr />よくある場面 TOP{causes.length}</>}</h2>
   <ol class="space-y-3">
     {causes.map((c, i) => (
       <li class="flex gap-3">

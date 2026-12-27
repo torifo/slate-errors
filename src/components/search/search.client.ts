@@ -36,8 +36,9 @@ const hit = (e: SearchIndexEntry) => `
     <a href="${e.url}" class="search-hit">
       <span class="chalk-text-amber font-display text-lg">${e.code}</span>
       <span>
-        <span class="block text-[var(--color-chalk-white)] break-keep">${phrases(e.nameJa).join('<wbr>')}</span>
-        <span class="block text-sm text-[var(--color-chalk-dust)]">${e.name} — ${e.summary}</span>
+        <span class="block text-[var(--color-chalk-white)] break-keep wrap-anywhere">${phrases(e.nameJa).join('<wbr>')}</span>
+        <span class="block text-sm text-[var(--color-chalk-amber)]">${e.name}</span>
+        <span class="block text-sm text-[var(--color-chalk-dust)] break-keep wrap-anywhere">${phrases(e.summary).join('<wbr>')}</span>
       </span>
     </a>
   </li>`;
@@ -106,15 +107,15 @@ const initForm = (form: HTMLFormElement) => {
   });
 };
 
-const initDialogTriggers = () => {
-  document.querySelectorAll<HTMLElement>('[data-search-trigger]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const dlg = document.querySelector<HTMLDialogElement>('[data-search-dialog]');
-      dlg?.showModal();
-      dlg?.querySelector<HTMLInputElement>('[data-search-input]')?.focus();
-    });
+const initDialog = () => {
+  const dialog = document.querySelector<HTMLDialogElement>('[data-search-dialog]');
+  document.querySelector<HTMLElement>('[data-search-trigger]')?.addEventListener('click', (e) => {
+    if (!dialog || e.metaKey || e.ctrlKey || e.shiftKey) return; // 新しいタブで開く操作は、リンクのまま
+    e.preventDefault();
+    dialog.showModal();
+    dialog.querySelector('input')?.focus();
   });
 };
 
 document.querySelectorAll<HTMLFormElement>('[data-search]').forEach(initForm);
-initDialogTriggers();
+initDialog();

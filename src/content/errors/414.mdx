@@ -4,6 +4,7 @@ name: "URI Too Long"
 nameJa: "URIが長すぎます"
 category: client
 summary: URLの長さがサーバーの上限を超えています。
+visitor: サイトのトップから入り直して、ページを探します。
 synonyms: ["uri too long", "414", "URL長すぎ", "uri too long", "url 長過ぎ"]
 related: [413, 431]
 commonCauses:
@@ -21,7 +22,7 @@ references:
   - label: "MDN: 414 URI Too Long"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/414"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -31,7 +32,7 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 414 は「黒板に書こうとしている質問が長すぎて、横幅をはみ出している」というサインです。
 教室で言えば、先生に質問を黒板に書かせてもらえる場面で、内容が長すぎてどうしてもチョークの行が足りない——そんな状況に近いです。サーバーは中身を読む前に、URL という「タイトル行」の長さで止まっています。
 
-ブラウザやサーバー、プロキシ、CDN にはそれぞれ URL 長の上限があり、典型的には 2KB〜8KB 程度です。長い情報は GET ではなく POST のボディで送るのが、王道の解決策になります。
+ブラウザやサーバー、プロキシ、CDN にはそれぞれ URL 長の上限があり、nginx や Apache の初めの設定は、およそ 8KB です。長い情報は GET ではなく POST のボディで送るのが、王道の解決策になります。
 
 ## 黒板からのひとこと
 
@@ -48,4 +49,4 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 3. **ID だけを渡し、詳細はサーバーで解決**：URL にトークンの中身を直接乗せない
 4. **URL 長の上限を見直す（管理者向け）**：プロキシ・サーバーの buffer 設定、ログから引っかかっているリクエストを把握
 
-<ResponseExample status={414} statusText="URI Too Long" />
+<ResponseExample status={414} />

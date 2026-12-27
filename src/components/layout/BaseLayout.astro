@@ -51,17 +51,13 @@ const ogImage = new URL(url('og.jpg'), Astro.site).href;
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Finger+Paint&family=Kiwi+Maru:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Finger+Paint&family=Kiwi+Maru&display=swap"
     />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Finger+Paint&family=Kiwi+Maru:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Finger+Paint&family=Kiwi+Maru&display=swap"
     />
-    {/* Twin Chart の anchor-ports 風 表現に必要 (Pirata One + JetBrains Mono) */}
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Pirata+One&display=swap"
-    />
+    <slot name="head" />
     {adClient && <meta name="google-adsense-account" content={adClient} />}
     {adScript && (
       <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adClient}`} crossorigin="anonymous"></script>

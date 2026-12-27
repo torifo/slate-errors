@@ -4,7 +4,8 @@ name: "Forbidden"
 nameJa: "アクセスが許可されていません"
 category: client
 summary: リクエストは届きましたが、サーバーがアクセスを許可しませんでした。
-synonyms: ["権限なし", "アクセス禁止", "forbidden", "アクセス拒否", "見れない"]
+visitor: ログインしているアカウントが合っているかを確かめます。社内や会員向けのページなら、管理する人に見る許可をもらいます。
+synonyms: ["権限なし", "アクセス禁止", "forbidden", "アクセス拒否", "見れない", "アクセスできない", "閲覧できない", "権限がない"]
 related: [401, 405, 451]
 commonCauses:
   - title: 認証はできているが、その操作の権限がない
@@ -22,7 +23,7 @@ references:
   - label: "MDN: 403 Forbidden"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/403"
     source: mdn
-updatedAt: 2026-12-25
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -32,7 +33,7 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 403 は「頼まれた内容は分かったけれど、許可できない」という拒否のサインです。
 教室で言えば、職員室の前に立って「中を見せて」と頼んだとき、先生が「ここは生徒は入れない部屋なんだ」と扉を閉めるような状況です。
 
-401（認証されていない）と違って、同じアカウントでログインし直しても結果は変わりません。権限のある別のアカウントなら通ることがあります。IP アドレスや地域の制限のように、ログインとは関係のない理由で断られる場合もあります。
+401（認証されていない）と違って、同じアカウントでログインし直しても、ふつう結果は変わりません。権限のある別のアカウントなら通ることがあります。IP アドレスや地域の制限のように、ログインとは関係のない理由で断られる場合もあります。
 
 ## 黒板からのひとこと
 
@@ -49,4 +50,4 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 3. **URL/操作が本当に必要かを問い直す**：別の正規ルートで同じ目的を達成できる場合がある
 4. **サーバー設定を確認（管理者向け）**：ファイル権限、ロール定義、WAFルール、IP allow/denyを順に確認
 
-<ResponseExample status={403} statusText="Forbidden" />
+<ResponseExample status={403} />

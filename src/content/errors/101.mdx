@@ -22,7 +22,7 @@ references:
   - label: "MDN: 101 Switching Protocols"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/101"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -47,6 +47,6 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 1. **新しいプロトコルで通信を続行**：101 が返ったら、Upgrade で指定したプロトコル (例: WebSocket) で送受信を始める
 2. **クライアントライブラリを最新化**：古いライブラリは Upgrade に正しく対応していないことがある
 3. **接続のフローを記録**：WebSocket デバッグ時は 101 のレスポンスヘッダ全体を残す
-4. **プロキシ越しの動作を確認 (管理者向け)**：CDN・LB が Upgrade ヘッダを透過させる設定になっているか
+4. **プロキシ越しの動作を確認 (管理者向け)**：Upgrade ヘッダは中継のたびに外れるため、CDN・LB が付け直して送る設定になっているか
 
-<ResponseExample status={101} statusText="Switching Protocols" />
+<ResponseExample status={101} />

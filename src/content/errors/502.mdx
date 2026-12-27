@@ -1,18 +1,19 @@
 ---
 code: 502
 name: "Bad Gateway"
-nameJa: "ゲートウェイから不正な応答"
+nameJa: "中継役が不正な応答を受け取りました"
 category: server
 summary: 中継サーバー（リバースプロキシなど）が、上流のサーバーから無効な応答を受け取りました。
-synonyms: ["bad gateway", "ゲートウェイエラー", "502エラー", "プロキシ", "上流サーバー"]
+visitor: サイト側の不具合です。数分待って開き直します。注文や支払いの途中なら、履歴を先に確かめます。
+synonyms: ["bad gateway", "ゲートウェイエラー", "502エラー", "プロキシ", "上流サーバー", "サーバーダウン", "つながらない", "開けない"]
 related: [500, 503, 504]
 commonCauses:
   - title: 上流アプリケーションサーバーが起動していない/落ちている
     hint: アプリプロセスの稼働状況とポートを確認
   - title: 上流サーバーが想定外の応答（壊れたヘッダ等）を返した
     hint: nginxのerror_logやアプリのアクセスログで詳細確認
-  - title: タイムアウトや接続切断
-    hint: keepalive、タイムアウト設定を見直す
+  - title: 返事の途中で接続が切れた
+    hint: keepalive の設定と、アプリの再起動の時刻を見直す
 popular: true
 rfc: "9110"
 references:
@@ -22,7 +23,7 @@ references:
   - label: "MDN: 502 Bad Gateway"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/502"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -32,7 +33,7 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 502 は「中継役のサーバーが、その先にいる本体サーバーから返ってきた答えを理解できなかった」というサインです。
 教室で例えるなら、廊下に立つ伝令係が、隣の教室の先生に質問を持ち込んだら「もごもご……」と意味の通らない返事しか戻ってこなかった、そんな状況です。
 
-リバースプロキシ（nginx, ALB, CDNなど）が前面に立つ構成で起きやすく、原因は「中継役」ではなく「奥にいる本体」にあることがほとんどです。
+リバースプロキシ（nginx, ALB, CDNなど）が前面に立つ構成で起きやすく、原因は「中継役」ではなく「奥にいる本体」にあることが多いです。中継役の接続先の書き間違いでも起きます。
 
 ## 黒板からのひとこと
 
@@ -49,4 +50,4 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 3. **状況を管理者に伝える**：時刻、URL、繰り返し再現するか
 4. **上流アプリの稼働状況を確認（管理者向け）**：プロセス起動、ポート開放、ヘルスチェック、プロキシのerror_logを順に
 
-<ResponseExample status={502} statusText="Bad Gateway" />
+<ResponseExample status={502} />

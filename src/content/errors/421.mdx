@@ -4,6 +4,7 @@ name: "Misdirected Request"
 nameJa: "宛先が違います"
 category: client
 summary: このサーバーで応答できないリクエストが届きました。
+visitor: ページを読み込み直します。続くときは、ブラウザをいったん閉じて開き直します。
 synonyms: ["misdirected", "421", "ホスト違い", "宛先誤り", "wrong host"]
 related: [400, 404]
 commonCauses:
@@ -48,4 +49,4 @@ HTTP/2 や HTTP/3 では、同じ接続を複数のドメインで使い回す�
 3. **CDN / LB のルーティングを確認**：振り分けルールと TLS 証明書の対象ドメインの整合
 4. **仮想ホスト設定を確認（管理者向け）**：SNI、ALPN、ホストごとのバックエンド指定を順に点検
 
-<ResponseExample status={421} statusText="Misdirected Request" />
+<ResponseExample status={421} />

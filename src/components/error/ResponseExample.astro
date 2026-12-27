@@ -1,27 +1,20 @@
 ---
-interface Props {
-  status: number;
-  statusText: string;
-  body?: string;
-  contentType?: string;
-}
-const {
-  status,
-  statusText,
-  body = `<!DOCTYPE html>\n<html><body><h1>${status} ${statusText}</h1></body></html>`,
-  contentType = 'text/html; charset=utf-8',
-} = Astro.props;
+import Phrases from '@/components/ui/Phrases.astro';
+import { examples } from '@/lib/examples';
+
+interface Props { status: number; }
+const example = examples[Astro.props.status]!;
+const lines = example.response.split('\n').map(l => ({ key: l.startsWith('*'), text: l.replace(/^\*/, '') + '\n' }));
 ---
 <section class="my-8">
   <h3>実際にはこう見える</h3>
   <div class="chalkboard p-4">
     <p class="text-sm text-[var(--color-chalk-dust)] mb-2">$ リクエスト</p>
-    <pre><code>curl -i https://example.com/some/path</code></pre>
+    <pre><code>{example.request}</code></pre>
 
     <p class="text-sm text-[var(--color-chalk-dust)] mt-4 mb-2">↓ レスポンス</p>
-    <pre><code>HTTP/1.1 {status} {statusText}
-Content-Type: {contentType}
+    <pre><code>{lines.map(l => l.key ? <mark class="chalk-mark">{l.text}</mark> : l.text)}</code></pre>
 
-{body}</code></pre>
+    <p class="text-base"><Phrases text={example.look} /></p>
   </div>
 </section>

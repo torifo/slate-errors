@@ -4,14 +4,15 @@ name: "Request Timeout"
 nameJa: "リクエストのタイムアウト"
 category: client
 summary: サーバーがクライアントからの完全なリクエストを待ちきれませんでした。
-synonyms: ["request timeout", "408", "リクエストが遅い", "タイムアウト", "送信遅延"]
+visitor: 通信の状態を確かめて、もう一度読み込みます。
+synonyms: ["request timeout", "408", "リクエストが遅い", "タイムアウト", "送信遅延", "通信が遅い"]
 related: [504, 429]
 commonCauses:
   - title: クライアント側のネットワークが遅い
     hint: モバイル回線や Wi-Fi の不安定さで送信に時間がかかっている
   - title: アップロードボディが大きいまま細切れに送られている
     hint: 大ファイルを低速回線で送って待ち時間を超えている
-  - title: keep-alive 接続を長時間使い回している
+  - title: 開いたままの接続を放置している
     hint: 接続だけ開いてリクエストを送らないと、サーバーが切ることがある
 rfc: "9110"
 references:
@@ -21,7 +22,7 @@ references:
   - label: "MDN: 408 Request Timeout"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/408"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -45,7 +46,7 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 
 1. **そのまま再送してみる**：一時的なネットワーク詰まりなら次回は通ることが多い
 2. **回線状態を確認**：モバイルから Wi-Fi へ切り替え、速度を測る
-3. **大きなアップロードは分割**：multipart や chunked、resumable 方式に切り替える
+3. **大きなアップロードは分割**：サーバーが対応していれば、何回かに分けて送る方式や、途中から再開できる方式に切り替える
 4. **タイムアウト値を見直す（管理者向け）**：プロキシ・LB・サーバーの receive timeout を整合させる
 
-<ResponseExample status={408} statusText="Request Timeout" />
+<ResponseExample status={408} />

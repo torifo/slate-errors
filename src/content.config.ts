@@ -1,4 +1,5 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 const errorCategory = z.enum(['informational', 'success', 'redirection', 'client', 'server']);
@@ -22,6 +23,8 @@ const errors = defineCollection({
     nameJa: z.string(),
     category: errorCategory,
     summary: z.string().max(120),
+    /** ページを見ていて出た人が、まずすること。無ければ「エラーではありません」の決まった文が出る */
+    visitor: z.string().max(100).optional(),
     synonyms: z.array(z.string()).default([]),
     related: z.array(z.number().int()).default([]),
     commonCauses: z.array(commonCause).max(3).default([]),

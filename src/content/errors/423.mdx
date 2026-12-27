@@ -3,7 +3,8 @@ code: 423
 name: "Locked"
 nameJa: "リソースがロックされています"
 category: client
-summary: リソースが他者によってロックされ、編集できません。
+summary: リソースにロックが掛かっていて、いまは書き換えられません。
+visitor: ほかの人が同じファイルを開いているかもしれません。少し待つか、閉じてもらいます。
 synonyms: ["locked", "423", "ロック", "排他制御", "編集中"]
 related: [409, 412]
 commonCauses:
@@ -21,14 +22,14 @@ references:
   - label: "MDN: 423 Locked"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/423"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
 
 ## 何が起きたのか？
 
-423 は「そのリソースは今、別の誰かが触っている最中なので、書き込みは待ってほしい」というサインです。
+423 は「そのリソースは今、誰かがロックして触っている最中なので、書き込みは待ってほしい」というサインです。
 教室で言えば、隣の席の子が今その教科書を使って書き込みをしている最中なので、こちらは順番待ち——そんな状況に近いです。
 
 主に WebDAV の排他ロック機構で使われますが、アプリケーション独自の排他制御でも返されることがあります。409 が「結果として状態が衝突した」のに対して、423 は「明示的にロックが掛かっていて、最初から触れない」という違いがあります。
@@ -48,4 +49,4 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 3. **ロック状態を確認**：PROPFIND などでロック保持者と有効期限を調べる
 4. **長期ロックを点検（管理者向け）**：ロックタイムアウト、強制解除の手順、孤立ロックの掃除運用を整える
 
-<ResponseExample status={423} statusText="Locked" />
+<ResponseExample status={423} />

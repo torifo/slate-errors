@@ -12,17 +12,15 @@ export const categories: Record<Category, { range: string; name: string; nameJa:
   redirection: { range: '3xx', name: 'Redirection', nameJa: '渡り廊下：別の場所へ' },
 };
 
+/** 4xx・5xx。1xx〜3xx は合図で、直すものではない */
+export const isError = (e: ErrorEntry) => e.data.code >= 400;
+
 const isPublishable = (e: ErrorEntry) =>
   !e.data.draft && !e.id.startsWith('_');
 
 export async function getAllErrors(): Promise<ErrorEntry[]> {
   const entries = await getCollection('errors', isPublishable);
   return entries.sort((a, b) => a.data.code - b.data.code);
-}
-
-export async function getErrorByCode(code: number): Promise<ErrorEntry | undefined> {
-  const all = await getAllErrors();
-  return all.find(e => e.data.code === code);
 }
 
 export async function getPopularErrors(): Promise<ErrorEntry[]> {
@@ -48,16 +46,6 @@ export async function getRelated(codes: number[]): Promise<ErrorEntry[]> {
   return codes
     .map(c => byCode.get(c))
     .filter((e): e is ErrorEntry => e !== undefined);
-}
-
-export function groupByCategory(entries: ErrorEntry[]): {
-  client: ErrorEntry[];
-  server: ErrorEntry[];
-} {
-  return {
-    client: entries.filter(e => e.data.category === 'client'),
-    server: entries.filter(e => e.data.category === 'server'),
-  };
 }
 
 export function groupByAllCategories(entries: ErrorEntry[]): {

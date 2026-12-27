@@ -4,7 +4,8 @@ name: "Network Authentication Required"
 nameJa: "ネットワーク認証が必要"
 category: server
 summary: ネットワーク（Wi-Fi等）の認証が必要です。多くはキャプティブポータル。
-synonyms: ["network auth", "511", "wifi認証", "captive portal", "ネットワーク認証"]
+visitor: Wi-Fi の利用手続きが済んでいません。ブラウザで http:// のページを開き、お店や施設が案内している画面で手続きをします。
+synonyms: ["network auth", "511", "wifi認証", "captive portal", "ネットワーク認証", "wifi", "Wi-Fi", "フリーWi-Fi"]
 related: [401, 407]
 commonCauses:
   - title: 公衆 Wi-Fi のキャプティブポータルが未認証
@@ -21,7 +22,7 @@ references:
   - label: "MDN: 511 Network Authentication Required"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/511"
     source: mdn
-updatedAt: 2026-12-25
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -37,15 +38,15 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 
 校内の Wi-Fi に接続するときは、最初に「利用規約に同意します」「学籍番号を入力します」といった手続きが必要です。これを終えるまでは、教室の中の話 (各サービス) に進めません。校門での受付のような、入口の儀式です。
 
-511 もそれと同じで、まずネットワーク側の入口を通過する必要があります。レスポンスの本文に、認証ページへのリンクが入ることになっています。そこから手続きを進めます。
+511 もそれと同じで、まずネットワーク側の入口を通過する必要があります。レスポンスの本文に、認証ページへのリンクを入れるよう勧められています。そこから手続きを進めます。
 
 ## 解決への歩み
 
 大丈夫、次はこうしてみよう：
 
-1. **ブラウザを開いて任意のページにアクセス**：キャプティブポータルへ自動遷移することが多い
+1. **ブラウザで http:// のページを開く**：手続きのページへ自動で移ることが多い。https:// のページでは移れなかったり、証明書の警告が出たりする。警告を無視して進まない
 2. **Wi-Fi の利用規約や認証画面を確認**：同意・ログインを完了する
 3. **モバイル回線に切り替えて確認**：ネットワーク側の問題か切り分けできる
 4. **ネットワーク認証の運用を整理（管理者向け）**：ポータル設計、API 利用者向けの案内、本文に入れる認証ページへのリンク
 
-<ResponseExample status={511} statusText="Network Authentication Required" />
+<ResponseExample status={511} />

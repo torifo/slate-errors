@@ -4,6 +4,7 @@ name: "Insufficient Storage"
 nameJa: "ストレージ不足"
 category: server
 summary: リクエストを完了するのに必要なストレージがサーバーにありません。
+visitor: そのサイトで使える自分の容量がいっぱいなら、要らないファイルを消します。それでも出るなら、運営者に伝えます。
 synonyms: ["insufficient storage", "507", "ディスク満杯", "容量不足", "storage full"]
 related: [500, 503]
 commonCauses:
@@ -21,17 +22,17 @@ references:
   - label: "MDN: 507 Insufficient Storage"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/507"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
 
 ## 何が起きたのか？
 
-507 は「保存するためのスペースが、サーバー側にもう残っていない」というサインです。
+507 は「保存するためのスペースが、サーバー側で足りない」というサインです。
 教室で言えば、黒板が一杯まで書かれていて、新しいことを書く余白がない——そんな状況に近いです。先生が拒んでいるのではなく、物理的に書くところがない、ただそれだけの話です。
 
-クライアント側のリトライで直ることはなく、サーバー管理者がスペースを空けるか、容量を増やすかしないと根本解決はしません。アップロード系の機能で出会いやすいエラーです。
+仕様では一時的な状態とされ、空きができれば通ります。続くようなら、サーバー管理者がスペースを空けるか、容量を増やすかしないと根本解決はしません。アップロード系の機能で出会いやすいエラーです。
 
 ## 黒板からのひとこと
 
@@ -48,4 +49,4 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 3. **管理者に状況を伝える**：時刻、操作内容、影響範囲を共有
 4. **容量と監視を見直す（管理者向け）**：ディスク使用率アラート、ログローテーション、自動削除ポリシーを整える
 
-<ResponseExample status={507} statusText="Insufficient Storage" />
+<ResponseExample status={507} />

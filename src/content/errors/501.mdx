@@ -3,14 +3,15 @@ code: 501
 name: "Not Implemented"
 nameJa: "実装されていません"
 category: server
-summary: サーバーがそのリクエスト方法に対応していません。
+summary: サーバーが、そのリクエストに応えるための機能を持っていません。
+visitor: サイトが、その操作に対応していません。別の方法があるかを、サイトの案内で確かめます。
 synonyms: ["not implemented", "未実装", "501", "機能なし", "未対応"]
 related: [405, 502]
 commonCauses:
   - title: そのメソッド (PATCH, OPTIONS 等) を実装していない
     hint: ハンドラ自体が存在せず、汎用 501 が返っている
   - title: 古いサーバーが新しい仕様/拡張に未対応
-    hint: HTTP/2 や CORS preflight、標準外メソッドの扱い
+    hint: WebDAV のメソッドや、新しく増えたメソッドを知らない
   - title: フィーチャーフラグでオフのまま
     hint: コードはあるが、本番ではまだ有効化していない
 popular: false
@@ -22,7 +23,7 @@ references:
   - label: "MDN: 501 Not Implemented"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/501"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
@@ -49,4 +50,4 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 3. **サーバー/ライブラリのバージョンを確認**：新しい版で対応している可能性
 4. **未実装機能の優先度を整理（管理者向け）**：要望の頻度を集め、ロードマップに乗せるか、明確に非対応と告知するかを判断
 
-<ResponseExample status={501} statusText="Not Implemented" />
+<ResponseExample status={501} />

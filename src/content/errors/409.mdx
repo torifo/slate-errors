@@ -4,6 +4,7 @@ name: "Conflict"
 nameJa: "状態が競合しています"
 category: client
 summary: リソースの現在の状態と、リクエストが衝突しました。
+visitor: 書いた内容を控えてからページを読み込み直し、最新の内容を見て、変更をやり直します。
 synonyms: ["競合", "conflict", "同時編集", "楽観ロック", "409"]
 related: [412, 423, 428]
 commonCauses:
@@ -49,4 +50,4 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 3. **一意制約のキーを変える**：作成時の衝突なら、メールやスラッグの重複を解消
 4. **競合検知の方針を確認（管理者向け）**：楽観ロックの ETag、悲観ロックの利用範囲、リトライポリシーを見直す
 
-<ResponseExample status={409} statusText="Conflict" />
+<ResponseExample status={409} />

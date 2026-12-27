@@ -22,17 +22,17 @@ references:
   - label: "MDN: 202 Accepted"
     url: "https://developer.mozilla.org/ja/docs/Web/HTTP/Status/202"
     source: mdn
-updatedAt: 2026-05-13
+updatedAt: 2026-12-28
 ---
 
 import ResponseExample from '@/components/error/ResponseExample.astro';
 
 ## うまくいった証
 
-202 は「君の依頼は確かに受け取った、ただし処理結果はあとで別途お伝えする」というサインです。
+202 は「君の依頼は確かに受け取った、ただし処理はまだ終わっていない」というサインです。
 プールで例えると、「水泳大会のエントリーはちゃんと受け付けたよ。出走表は明日の朝に貼るから、そのとき確認してね」とコーチが言ってくれる——あの予約完了の感触です。
 
-最終結果は返らないけれど、依頼そのものは確実にサーバーに届いた、と保証してくれる便利なサイン。バックグラウンドジョブや非同期 API 設計でよく使われ、レスポンスボディには進捗確認用の URL が入ることもあります。
+依頼がサーバーに届いて受け付けられたことは分かりますが、最後まで処理されるかどうかは、まだ約束されていません。バックグラウンドジョブや非同期 API 設計でよく使われ、レスポンスボディには進捗確認用の URL が入ることもあります。
 
 ## プールからのひとこと
 
@@ -46,7 +46,7 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 
 1. **進捗確認用の URL を保管**：レスポンスや Location ヘッダのジョブ ID を記録
 2. **ポーリングや Webhook で結果を待つ**：頻度や上限を決めてから問い合わせる
-3. **UI に「処理中」表示**：ユーザーには「受付済み、結果は追って」と伝える
+3. **UI に「処理中」表示**：ユーザーには「受け付けました。まだ終わっていません」と伝える
 4. **キューと進捗 API を分けて設計 (管理者向け)**：受付・進行・完了を別々のエンドポイントで管理する
 
-<ResponseExample status={202} statusText="Accepted" />
+<ResponseExample status={202} />

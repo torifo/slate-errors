@@ -4,7 +4,8 @@ name: "Moved Permanently"
 nameJa: "永久に移動しました"
 category: redirection
 summary: リソースが恒久的に別のURLに移動。今後はそちらを使うように。
-synonyms: ["moved permanently", "301", "リダイレクト", "永久移動"]
+visitor: ふだんは自動で次のページに進みます。「リダイレクトが繰り返し行われました」と出たら、そのサイトの Cookie を消すと直ることがあります。
+synonyms: ["moved permanently", "301", "リダイレクト", "永久移動", "引っ越し", "転送", "住所変更"]
 related: [302, 308, 410]
 commonCauses:
   - title: ドメインや URL 構成の変更
@@ -49,4 +50,4 @@ import ResponseExample from '@/components/error/ResponseExample.astro';
 3. **POST が GET に変わる可能性に注意**：メソッドを保ちたいなら 308 を検討
 4. **正しい単位でリダイレクトを設定 (管理者向け)**：HTTPS 化やドメイン移行は 301 で恒久的に通知
 
-<ResponseExample status={301} statusText="Moved Permanently" />
+<ResponseExample status={301} />
