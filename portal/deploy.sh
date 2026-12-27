@@ -4,4 +4,4 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 DIR=${DEPLOY_DIR:-/home/ubuntu/Web/riumu-root}
 python3 portal/build.py "$@"
-rsync -rt --delete portal/site/ "${DEPLOY_HOST:?}:$DIR/site/"
+rsync -rt --delete-after portal/site/ "${DEPLOY_HOST:?}:$DIR/site/"

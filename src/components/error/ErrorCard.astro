@@ -6,8 +6,10 @@ import { url } from '@/lib/url';
 interface Props {
   entry: ErrorEntry;
   compact?: boolean;
+  /** 日本語の名前と説明の代わりに、よくある原因を出す */
+  causes?: boolean;
 }
-const { entry, compact = false } = Astro.props;
+const { entry, compact = false, causes = false } = Astro.props;
 const href = url(`errors/${entry.data.code}/`);
 ---
 <a href={href} class={`card-chalk chalkboard ${compact ? 'p-3' : 'p-4 sm:p-5'}`}>
@@ -15,10 +17,18 @@ const href = url(`errors/${entry.data.code}/`);
     <span class={`chalk-text-amber font-display ${compact ? 'text-xl min-w-10' : 'text-3xl min-w-[3.9rem]'}`}>{entry.data.code}</span>
     <div>
       <div class="text-[var(--color-chalk-amber)] text-sm">{entry.data.name}</div>
-      <div class="text-[var(--color-chalk-white)] text-base"><Phrases text={entry.data.nameJa} /></div>
+      {!causes && <div class="text-[var(--color-chalk-white)] text-base"><Phrases text={entry.data.nameJa} /></div>}
     </div>
   </div>
-  {!compact && (
+  {causes && (
+    <div class="mt-2 text-sm">
+      <p class="text-[var(--color-chalk-dust)]">よくある原因</p>
+      <ul class="list-disc pl-5 text-[var(--color-chalk-white)]">
+        {entry.data.commonCauses.slice(0, 2).map(c => <li><Phrases text={c.title} /></li>)}
+      </ul>
+    </div>
+  )}
+  {!compact && !causes && (
     <p class="mt-2 text-sm text-[var(--color-chalk-dust)]"><Phrases text={entry.data.summary} /></p>
   )}
 </a>
