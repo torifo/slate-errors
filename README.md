@@ -39,7 +39,7 @@ pnpm check            # astro check (型 / コンテンツ整合性)
 pnpm check:content    # MDX フロントマター検証 (重複コード / 孤立 related 検出)
 ```
 
-Node.js は `>=22.12.0` が必要です。パッケージマネージャは pnpm。
+Node.js は `>=22.23.4` が必要です。パッケージマネージャは pnpm。
 
 ## コンテンツの追加・編集
 
@@ -67,7 +67,7 @@ Node.js は `>=22.12.0` が必要です。パッケージマネージャは pnpm
 
 ```bash
 python3 portal/build.py                      # portal/site/ に組み立て、リンク切れも確かめる
-python3 portal/build.py --auto               # 解説の頁に AdSense の自動広告のスクリプトを入れる
+python3 portal/build.py --auto               # 解説の頁と Anchor Ports に AdSense の自動広告のスクリプトを入れる
 DEPLOY_HOST=<ssh の名前> portal/deploy.sh     # 組み立てて送る
 ```
 
@@ -92,7 +92,7 @@ DEPLOY_HOST=<ssh の名前> portal/deploy.sh     # 組み立てて送る
 | 検索 | [Fuse.js](https://fusejs.io/) (クライアントサイド、ビルド時 `search-index.json` 生成) |
 | サイトマップ | `@astrojs/sitemap` |
 | テスト | [Vitest 5](https://vitest.dev/) |
-| 型・整合性 | TypeScript 5 / `astro check` / 自作 `check:content` |
+| 型・整合性 | TypeScript 6 / `astro check` / 自作 `check:content` |
 | 配信 | nginx（riumu.net）。以前の GitHub Pages は転送だけ |
 | フォント | Finger Paint / Kiwi Maru (Google Fonts)。入口の双子サイトの札だけ JetBrains Mono / Pirata One |
 
