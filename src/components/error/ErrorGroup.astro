@@ -1,5 +1,6 @@
 ---
 import ErrorCard from './ErrorCard.astro';
+import Chalk from '@/components/ui/Chalk.astro';
 import { categories, type Category, type ErrorEntry } from '@/lib/errors';
 
 interface Props {
@@ -7,12 +8,15 @@ interface Props {
   entries: ErrorEntry[];
 }
 const { category, entries } = Astro.props;
-const { range, name, nameJa } = categories[category];
+const { range, name, place, nameJa } = categories[category];
 ---
-<section class="my-10 scroll-mt-4" id={category}>
-  <h3 class="text-xl chalk-text-amber mb-5">
-    <span class="chalk-underline">{range} — {name}</span>
-    <span class="block mt-2 text-base text-[var(--color-chalk-white)]">{nameJa}</span>
+<section class={`my-12 scroll-mt-4 chalk-${category}`} id={category}>
+  <h3 class="mb-5 flex items-end gap-3 text-xl">
+    <Chalk name={category} class="w-20 shrink-0 sm:w-26" />
+    <span>
+      <span class="chalk-accent">{range} — {name}</span>
+      <span class="block mt-1 text-base text-[var(--color-chalk-white)]">{place}：{nameJa}</span>
+    </span>
   </h3>
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
     {entries.map(e => <ErrorCard entry={e} kind="list" />)}

@@ -1,6 +1,7 @@
 ---
+import Chalk from '@/components/ui/Chalk.astro';
 import Phrases from '@/components/ui/Phrases.astro';
-import type { ErrorEntry } from '@/lib/errors';
+import { drawingOf, type ErrorEntry } from '@/lib/errors';
 import { url } from '@/lib/url';
 
 interface Props {
@@ -15,14 +16,15 @@ const { entry, kind } = Astro.props;
 const { code, name, nameJa, summary, commonCauses } = entry.data;
 const small = kind === 'related';
 ---
-<a href={url(`errors/${code}/`)} class={`card-chalk chalkboard ${small ? 'p-3' : 'p-4 sm:p-5'}`}>
+<a href={url(`errors/${code}/`)} class={`card-chalk chalkboard chalk-${entry.data.category} ${small ? 'p-3' : 'p-4 sm:p-5'}`}>
   <div class="flex items-center gap-3">
-    <span class={`chalk-text-amber font-display ${small ? 'text-xl min-w-10' : 'text-3xl min-w-[3.9rem]'}`}>{code}</span>
+    <span class={`chalk-accent font-display ${small ? 'text-xl min-w-10' : 'text-3xl min-w-[3.9rem]'}`}>{code}</span>
     {kind === 'causes' ? (
       <p class="text-sm text-[var(--color-chalk-dust)]">よくある原因</p>
+      <Chalk name={drawingOf(entry)} class="w-20 ml-auto" />
     ) : (
       <div>
-        <div class="text-[var(--color-chalk-amber)] text-sm">{name}</div>
+        <div class="text-[var(--color-chalk-dust)] text-sm">{name}</div>
         <div class="text-[var(--color-chalk-white)] text-base"><Phrases text={nameJa} /></div>
       </div>
     )}

@@ -4,13 +4,18 @@ export type ErrorEntry = CollectionEntry<'errors'>;
 export type Category = ErrorEntry['data']['category'];
 
 /** 分類の見出し。並びは一覧の頁の並びと同じ */
-export const categories: Record<Category, { range: string; name: string; nameJa: string }> = {
-  client: { range: '4xx', name: 'Client Errors', nameJa: 'クライアント側のつまずき' },
-  server: { range: '5xx', name: 'Server Errors', nameJa: 'サーバー側のつまずき' },
-  informational: { range: '1xx', name: 'Informational', nameJa: '校庭：朝礼の合図' },
-  success: { range: '2xx', name: 'Success', nameJa: 'プール：達成の証' },
-  redirection: { range: '3xx', name: 'Redirection', nameJa: '渡り廊下：別の場所へ' },
+/** place は、解説のたとえの場所（黒板の絵と、番号の色もこれで変わる） */
+export const categories: Record<Category, { range: string; name: string; place: string; short: string; nameJa: string }> = {
+  client: { range: '4xx', name: 'Client Errors', place: '教室', short: '頼んだ側', nameJa: 'クライアント側のつまずき' },
+  server: { range: '5xx', name: 'Server Errors', place: '職員室', short: 'サーバー', nameJa: 'サーバー側のつまずき' },
+  informational: { range: '1xx', name: 'Informational', place: '校庭', short: '合図', nameJa: '朝礼の合図' },
+  success: { range: '2xx', name: 'Success', place: 'プール', short: '成功', nameJa: '達成の証' },
+  redirection: { range: '3xx', name: 'Redirection', place: '渡り廊下', short: '移動', nameJa: '別の場所へ' },
 };
+
+/** 解説のたとえに合わせた絵がある番号は、その絵。ほかは分類の場所の絵（ui/Chalk.astro） */
+export const drawingOf = ({ data: { code, category } }: ErrorEntry) =>
+  ([403, 404, 418, 500, 502, 503] as const).find(c => c === code) ?? category;
 
 /** 4xx・5xx。1xx〜3xx は合図で、直すものではない */
 export const isError = (e: ErrorEntry) => e.data.code >= 400;

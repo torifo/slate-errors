@@ -7,7 +7,7 @@ interface Props {
 const { size = 'panel', class: className = '' } = Astro.props;
 
 const sizeClass = {
-  hero: 'px-4 py-8 md:p-12',
+  hero: 'px-4 py-6 md:px-12 md:py-7',
   card: 'p-4',
   panel: 'p-6',
 }[size];
@@ -16,4 +16,16 @@ const sizeClass = {
   <div class={`chalkboard ${sizeClass}`}>
     <slot />
   </div>
+  {size === 'hero' && (
+    /* 粉受けに置いたチョークと黒板消し */
+    <svg class="chalk-tray" viewBox="0 0 176 20" aria-hidden="true">
+      <g stroke="var(--color-frame-shadow)" stroke-width="0.8">
+        <path fill="var(--color-chalk-white)" d="M3 9H37V17H3C1 15 1 11 3 9Z" /><ellipse fill="var(--color-chalk-dust)" cx="37" cy="13" rx="2.2" ry="4" />
+        <path fill="var(--color-chalk-amber)" d="M48 11L68 6L70 13.500L50 17.500C48 16 47 13 48 11Z" /><ellipse fill="var(--color-frame-walnut)" cx="69" cy="9.800" rx="2" ry="3.900" transform="rotate(-13 69 9.800)" />
+        <rect fill="var(--color-chalk-pink)" x="80" y="9.500" width="9" height="7.500" rx="1.500" />
+        <path fill="var(--color-frame-walnut)" d="M116 2H168L171 9H113Z" /><path fill="var(--color-chalk-dust)" d="M113 9H171V17H113Z" />
+      </g>
+      <path stroke="var(--color-chalk-white)" stroke-opacity="0.35" stroke-width="1" d="M113 13H171" />
+    </svg>
+  )}
 </div>

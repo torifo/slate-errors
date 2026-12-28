@@ -17,7 +17,9 @@
 }
 
 .chalkboard-frame {
-  padding: 1.25rem;
+  position: relative;
+  padding: clamp(0.8rem, 3vw, 1.25rem);
+  padding-bottom: 1.25rem;
   border-radius: 0.5rem;
   box-shadow: var(--shadow-frame);
   background-image:
@@ -41,10 +43,8 @@
 .chalk-numeral {
   font-family: var(--font-display);
   font-size: var(--text-5xl);
-  color: var(--color-chalk-amber);
-  text-shadow:
-    0 1px 0 rgba(0,0,0,0.4),
-    0 0 12px rgba(242, 201, 76, 0.2);
+  color: var(--accent, var(--color-chalk-amber));
+  text-shadow: 0 1px 0 rgba(0,0,0,0.4), 0 0 12px color-mix(in oklch, currentColor 22%, transparent);
   letter-spacing: 0.06em;
   line-height: 1.25;
 }
@@ -71,44 +71,101 @@
   font-size: var(--text-base);
   line-height: 1.5;
   text-decoration: none;
-  color: var(--color-chalk-amber);
-  background: rgba(0, 0, 0, 0.18);
-  border: 2px dashed var(--color-chalk-amber);
+  color: var(--color-board-edge);
+  background: var(--color-chalk-amber);
+  border: 2px solid var(--color-chalk-amber);
   border-radius: var(--radius-chalk);
-  text-shadow: 0 0 6px rgba(242, 201, 76, 0.15);
   transition: background-color 200ms var(--ease-chalk), transform 200ms var(--ease-chalk);
   cursor: pointer;
   position: relative;
 }
-.btn-chalk::after {
-  content: "";
-  position: absolute; inset: 0;
-  background: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1.2px);
-  background-size: 14px 14px;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0.6;
-}
+.btn-chalk:is(:hover, :active) { color: var(--color-board-edge); }
 @media (hover: hover) {
   .btn-chalk:hover {
-    background: rgba(242, 201, 76, 0.1);
+    background: var(--color-chalk-white);
     transform: translateY(-1px);
   }
 }
-.btn-chalk:active {
-  background: rgba(242, 201, 76, 0.16);
-  transform: scale(0.97);
-}
+.btn-chalk:active { transform: scale(0.97); }
 .btn-chalk[disabled] { opacity: 0.4; cursor: not-allowed; }
 .btn-chalk--ghost {
   color: var(--color-chalk-white);
   border-color: var(--color-chalk-dust);
   background: transparent;
 }
+.btn-chalk--ghost:is(:hover, :active) {
+  color: var(--color-chalk-white);
+  background: rgba(255, 255, 255, 0.1);
+}
 .btn-chalk--small {
   padding: 0.5rem 0.8rem;
   font-size: var(--text-sm);
 }
+
+/* ─────────────────────────────────────────────
+ * 分類ごとのチョークの色と、場所の絵
+ * ───────────────────────────────────────────── */
+.chalk-client { --accent: var(--color-chalk-amber); }
+.chalk-server { --accent: var(--color-chalk-pink); }
+.chalk-informational { --accent: var(--color-chalk-sky); }
+.chalk-success { --accent: var(--color-chalk-mint); }
+.chalk-redirection { --accent: var(--color-chalk-violet); }
+.chalk-accent { color: var(--accent, var(--color-chalk-amber)); }
+
+.chalk-drawing {
+  display: block;
+  fill: none;
+  stroke: var(--color-chalk-white);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: url(#chalk);
+}
+.chalk-drawing__key {
+  stroke: var(--accent, var(--color-chalk-amber));
+  stroke-width: 2.7;
+}
+.chalk-drawing__gap {
+  stroke: var(--color-chalk-dust);
+  stroke-dasharray: 3 5;
+}
+/* 見せ場の線を、先生が最後に 1 回だけ描き足す */
+.chalk-drawing--draw .chalk-drawing__key,
+.place-link:is(:hover, :focus-visible, :active) .chalk-drawing__key,
+.search-hit--place:is(:hover, :focus-visible, :active) .chalk-drawing__key {
+  stroke-dasharray: 1;
+  animation: chalk-line 700ms var(--ease-chalk) backwards;
+}
+.chalk-drawing--draw .chalk-drawing__key { animation-delay: 500ms; }
+@keyframes chalk-line {
+  from { stroke-dashoffset: 1; }
+}
+
+.chalk-tray {
+  position: absolute;
+  right: clamp(1.25rem, 6vw, 3rem);
+  bottom: 1.1rem;
+  width: 11rem;
+}
+
+/* 分類へ進むボタン（場所の絵つき） */
+.place-link {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: 0.6rem 0.25rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--radius-chalk);
+  text-decoration: none;
+  transition: background-color 200ms var(--ease-chalk), border-color 200ms var(--ease-chalk), transform 200ms var(--ease-chalk);
+}
+/* 小さく出す絵は、線を太くして、かすれに負けないようにする */
+:is(.place-link, .search-hit--place) .chalk-drawing { stroke-width: 3; }
+:is(.place-link, .search-hit--place) .chalk-drawing__key { stroke-width: 4; }
+@media (hover: hover) {
+  .place-link:hover { border-color: var(--accent); background: rgba(255, 255, 255, 0.05); }
+}
+.place-link:active { border-color: var(--accent); transform: scale(0.96); }
 
 /* 文字だけのリンクも、指で押せる高さにする */
 .tap {
@@ -133,18 +190,18 @@
 /* 頁へ進む札（一覧・似ているケース・前後の番号） */
 .card-chalk {
   display: block;
-  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
   text-decoration: none;
   transition: border-color 200ms var(--ease-chalk), transform 200ms var(--ease-chalk);
 }
 @media (hover: hover) {
   .card-chalk:hover {
-    border-color: var(--color-chalk-amber);
+    border-color: var(--accent, var(--color-chalk-amber));
     transform: scale(1.02);
   }
 }
 .card-chalk:active {
-  border-color: var(--color-chalk-amber);
+  border-color: var(--accent, var(--color-chalk-amber));
   transform: scale(0.98);
 }
 
@@ -154,8 +211,8 @@
   font-family: var(--font-body);
   font-size: var(--text-lg);
   color: var(--color-chalk-white);
-  background: rgba(0, 0, 0, 0.25);
-  border: 1.5px dashed var(--color-chalk-dust);
+  background: rgba(0, 0, 0, 0.4);
+  border: 2px solid var(--color-chalk-dust);
   border-radius: var(--radius-chalk);
   transition: background-color 200ms var(--ease-chalk), border-color 200ms var(--ease-chalk);
 }
@@ -166,7 +223,7 @@
   outline: 2px solid var(--color-chalk-amber);
   outline-offset: 2px;
   border-color: var(--color-chalk-amber);
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(0, 0, 0, 0.5);
 }
 .input-chalk::-webkit-search-cancel-button {
   appearance: none;
@@ -215,6 +272,16 @@ html:has(.search-dialog[open]) { overflow: hidden; }
 }
 .search-hit:is(:hover, :focus, :active) { background: rgba(242, 201, 76, 0.1); }
 .search-hit:focus-visible { outline-offset: -3px; }
+
+.search-hit--place {
+  grid-template-columns: 4.5rem 1fr;
+  gap: 0 1rem;
+  align-items: center;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  transition: background-color 150ms var(--ease-chalk), border-color 200ms var(--ease-chalk), transform 200ms var(--ease-chalk);
+}
+.search-hit--place:is(:hover, :active) { border-color: var(--accent); }
+.search-hit--place:active { transform: scale(0.98); }
 
 /* よくある原因の ✓ を、先生が上から 1 つずつチョークで書く */
 .chalk-check {

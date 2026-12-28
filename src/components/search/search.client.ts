@@ -33,11 +33,11 @@ const ensureIndex = () =>
 
 const hit = (e: SearchIndexEntry) => `
   <li>
-    <a href="${e.url}" class="search-hit">
-      <span class="chalk-text-amber font-display text-lg">${e.code}</span>
+    <a href="${e.url}" class="search-hit chalk-${e.category}">
+      <span class="chalk-accent font-display text-lg">${e.code}</span>
       <span>
         <span class="block text-[var(--color-chalk-white)] break-keep wrap-anywhere">${phrases(e.nameJa).join('<wbr>')}</span>
-        <span class="block text-sm text-[var(--color-chalk-amber)]">${e.name}</span>
+        <span class="block text-sm text-[var(--color-chalk-dust)]">${e.name}</span>
         <span class="block text-sm text-[var(--color-chalk-dust)] break-keep wrap-anywhere">${phrases(e.summary).join('<wbr>')}</span>
       </span>
     </a>

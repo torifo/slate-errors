@@ -1,7 +1,8 @@
 ---
 import BlackboardFrame from '@/components/layout/BlackboardFrame.astro';
+import Chalk from '@/components/ui/Chalk.astro';
 import Phrases from '@/components/ui/Phrases.astro';
-import { categories, isError, type ErrorEntry } from '@/lib/errors';
+import { categories, drawingOf, isError, type ErrorEntry } from '@/lib/errors';
 
 interface Props {
   entry: ErrorEntry;
@@ -12,23 +13,27 @@ const { entry, steps } = Astro.props;
 const { code, name, nameJa, summary, visitor } = entry.data;
 const category = categories[entry.data.category];
 const error = isError(entry);
+
 ---
-<BlackboardFrame size="hero" class="my-8">
+<BlackboardFrame size="hero" class={`my-8 chalk-${entry.data.category}`}>
   <div class="text-center">
-    <p class="text-sm text-[var(--color-chalk-dust)]">{category.range}　{category.nameJa}</p>
-    <h1 class="text-[clamp(1.4rem,7.4vw,1.75rem)] chalk-text-amber mt-2">
-      <span class="chalk-numeral block">{code}</span>{' '}
+    <p class="text-sm text-[var(--color-chalk-white)]">{category.range}　{category.place}：<span class="inline-block">{category.nameJa}</span></p>
+    <h1 class="text-[clamp(1.4rem,7.4vw,1.75rem)] chalk-accent mt-1">
+      <span class="flex items-center justify-center gap-3 sm:gap-6">
+        <span class="chalk-numeral w-[1.8em] shrink-0 whitespace-nowrap">{code}</span>
+        <Chalk name={drawingOf(entry)} draw class="w-28 min-[24rem]:w-32 sm:w-44 shrink-0" />
+      </span>{' '}
       <span class="block">{name}</span>
     </h1>
     <p class="text-lg text-[var(--color-chalk-white)] mt-2"><Phrases text={nameJa} /></p>
   </div>
 
-  <div class="max-w-xl mx-auto mt-6 pt-5 border-t border-dashed border-[var(--color-chalk-dust)]">
+  <div class="max-w-xl mx-auto mt-5 pt-5 border-t border-dashed border-[var(--color-chalk-dust)]">
     <p><Phrases text={summary} /></p>
     <h2 class="text-base mt-4">{error ? 'ページを見ていて出たら' : 'エラーではありません'}</h2>
     <p><Phrases text={visitor ?? 'ブラウザやアプリが自動で受け取る番号で、ふだん画面には出ません。'} /></p>
     <p class="mt-5 text-center">
-      <a href={`#${steps}`} class="btn-chalk btn-chalk--small">{error ? '直し方の手順へ' : '次にすることへ'} ↓</a>
+      <a href={`#${steps}`} class="btn-chalk">{error ? '直し方の手順へ' : '次にすることへ'} ↓</a>
     </p>
   </div>
 </BlackboardFrame>
