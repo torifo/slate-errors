@@ -2,7 +2,7 @@
 
 - **Status**: Approved (brainstorm phase complete)
 - **Date**: 2026-05-13
-- **Author**: Claude (with akito-shoji)
+- **Author**: torifo
 - **Scope**: 初期リリース全体（プロジェクト構成・スキーマ・スタイリング・コンポーネント・デプロイ・コンテンツ40件）
 
 ---
