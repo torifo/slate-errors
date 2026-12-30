@@ -10,8 +10,8 @@ const { informational, success, redirection, client, server } = groupByAllCatego
 const omakeCount = informational.length + success.length + redirection.length;
 ---
 <HomeLayout
-  title="全件一覧"
-  description="HTTPの番号を全部並べた一覧。4xx・5xxのエラーと、1xx〜3xxの合図の意味・原因・直し方を、日本語で読めます。"
+  title={`HTTPステータスコード一覧 ${all.length} 件とエラーの直し方`}
+  description={`HTTP ステータスコード ${all.length} 件の一覧です。意味・原因・直し方を、日本語で 1 件ずつ調べられます。404・500・502・503 などのエラーも、200 や 301 のような番号も載っています。`}
   path="/errors/"
 >
   <header class="my-8 text-center">
