@@ -69,6 +69,7 @@ def page(path, title, desc, body):
 <meta property="og:image" content="{ORIGIN}/slate-errors/og.jpg">
 <meta property="og:url" content="{ORIGIN}{path}">
 {ads}
+<link rel="icon" href="/slate-errors/favicon.ico" sizes="48x48">
 <link rel="icon" href="/slate-errors/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
