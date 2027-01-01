@@ -38,6 +38,12 @@ LEARN = [
     ("Fudagit Web", "https://torifo.github.io/fudagit-web/", "説明の文が少しずつ浮かび上がる、百人一首ふうの Git コマンドかるたです。覚えたつもりのコマンドを試せます。"),
 ]
 WORKS = [
+    ("旅の軌跡", "https://wanderpath-journey.megu.riumu.net/", "旅の予定と行った場所を残して、同行者と分け合う記録"),
+    ("FRELOCATOR", "https://app.frelocator.riumu.net/about.html", "やることを、その日の空いている時間に割り振る計画表"),
+    ("ReachTrail", "https://app.reachtrail.riumu.net/about.html", "ランチの店までの距離と階数を残す記録"),
+    ("フライトレット", "https://flitelet.riumu.net/", "国内線に乗る日の準備と、乗ったあとの記録"),
+    ("Plancel", "https://plancel-app.torifo.deno.net/", "宿や交通の予約と、キャンセルの期限をまとめる台帳"),
+    ("なんていうごき", "https://name-that-motion.riumu.net/", "動画やアプリで見た動きの名前を、見本から探せる図鑑"),
     ("方言ポーチ", "https://dialect-pouch.riumu.net/", "各地の方言を集めて引ける辞典"),
     ("シクティ", "https://shikuty.opus.riumu.net/", "日本地図のジグソーパズル"),
     ("JGeo", "https://jgeo.opus.riumu.net/", "街角の写真から、47 都道府県のどこかを当てるゲーム"),
@@ -136,12 +142,21 @@ def build():
 <li><a href="https://zenn.dev/torifo">Zenn</a>（作った理由と、つまずいた所）</li>
 <li><a href="https://qiita.com/qiitarium">Qiita</a>（試せる手順）</li>
 <li><a href="https://x.com/140rium">X（Twitter）</a>（作品と記事のお知らせ）</li></ul></article>""")
-    page("/contact/", "お問い合わせ｜riumu.net", "riumu.net へのお問い合わせ先です。", """
+    page("/contact/", "お問い合わせ・不具合の報告｜riumu.net", "riumu.net と torifo の作品の、不具合の報告とお問い合わせの送り先です。", """
 <article class="prose"><h1>お問い合わせ</h1>
-<p>解説のまちがい、開かない頁、作品の感想など、メールでお寄せください。</p>
+<p>学習ページと作品の、どれについてでも送ってください。メールで受け付けています。</p>
 <p><a class="btn" href="mailto:progbot.clover@gmail.com?subject=riumu.net%20%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">メールを書く</a></p>
 <p>宛先：progbot.clover@gmail.com</p>
-<p>まちがいのお知らせには、頁の住所か番号（404 など）を書いてもらえると、早く直せます。</p></article>""")
+<h2>不具合を見つけたら</h2>
+<p>次の 3 つのうち、分かる所だけ書いてください。確かめて直します。</p>
+<ul><li>どの作品か（名前か、頁の住所）</li>
+<li>起きたことと、その前にしたこと</li>
+<li>お使いの端末とブラウザ</li></ul>
+<p>GitHub を使っている方は、<a href="https://github.com/torifo?tab=repositories">作品のリポジトリ</a>の Issues へ書いても届きます。</p>
+<h2>解説のまちがい</h2>
+<p>頁の住所か番号（404 など）を書いてもらえると、早く直せます。</p>
+<h2>感想とご要望</h2>
+<p>ご要望のすべてには応えられませんが、どれも目を通します。</p></article>""")
     ads_section = """<h2>広告</h2>
 <p>エラー番号とポート番号の解説の頁には、Google AdSense の広告を出すことがあります。Google を含む第三者配信事業者は、Cookie を使って、当サイトやほかのサイトを過去に見た記録に基づく広告を表示します。</p>
 <p>Google が広告 Cookie を使うことで、Google とそのパートナーは、当サイトやほかのサイトへのアクセスの記録に基づいて広告を表示できます。</p>
